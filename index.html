@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot Arm Car: everything in one place</title>
+<meta name="claude:search" content="A beginner's build guide for a four-wheeled car with a robot arm that you can talk to and send to other rooms: real size next to a pencil, parts to buy, parts to 3D print, wiring and build steps, shown as pictures and tables. ESP32, five servos and a gripper with soft fingers.">
+<style>
+  :root{--bg:#f4f5f7;--card:#fff;--ink:#17191d;--mut:#5b626d;--line:#dfe2e7;--acc:#c2500c;--warn:#fff4e5}
+  @media (prefers-color-scheme:dark){:root{--bg:#121316;--card:#1b1d22;--ink:#eceef1;--mut:#a2a9b4;--line:#2f333b;--acc:#ff9752;--warn:#2e2417}}
+  :root[data-theme="light"]{--bg:#f4f5f7;--card:#fff;--ink:#17191d;--mut:#5b626d;--line:#dfe2e7;--acc:#c2500c;--warn:#fff4e5}
+  :root[data-theme="dark"]{--bg:#121316;--card:#1b1d22;--ink:#eceef1;--mut:#a2a9b4;--line:#2f333b;--acc:#ff9752;--warn:#2e2417}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:920px;margin:0 auto;padding:28px 16px 60px}
+  h1{font-size:1.9rem;line-height:1.2;margin:0 0 4px;text-wrap:balance}
+  h2{font-size:1.25rem;margin:40px 0 12px}
+  p{margin:8px 0}
+  a{color:var(--acc)}
+  .mut{color:var(--mut)}
+  figure{margin:18px 0 0}
+  figure img{width:100%;height:auto;border-radius:12px;display:block}
+  figcaption{font-size:.88rem;color:var(--mut);margin-top:6px}
+  .wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+  table{border-collapse:collapse;width:100%}
+  th,td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--line)}
+  th{font-size:.85rem;color:var(--mut);font-weight:600}
+  tr:last-child td{border-bottom:0}
+  td.pic{width:190px}
+  td.pic img{width:170px;height:auto;border-radius:8px;display:block}
+  td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+  .note{background:var(--warn);border-radius:12px;padding:14px 16px;margin-top:16px}
+  ol{padding-left:22px}
+  li{margin:6px 0}
+  .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;border:1px solid var(--line)}
+  @media (max-width:620px){
+    .parts thead{display:none}
+    .parts tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}
+    .parts tr:last-child{border-bottom:0}
+    .parts td{display:block;border:0;padding:4px 12px;width:auto}
+    .parts td.pic img{width:100%}
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Robot Arm Car</h1>
+  <p class="mut">A four-wheeled car with a light robot arm and soft fingers. You can talk to it, and it is designed to map your home by itself and drive from room to room. All wires run inside the printed parts. Designed to be built without soldering.</p>
+
+  <figure>
+    <img src="kuvat/valmis.jpg" width="1200" height="900" alt="Orange and white robot car with a robot arm next to a yellow pencil">
+    <figcaption>The finished robot next to a normal 175 mm pencil. This picture is rendered from the 3D model; it is not a photo.</figcaption>
+  </figure>
+
+  <h2>1. Real size</h2>
+  <figure>
+    <img src="kuvat/sivu.jpg" width="1200" height="700" alt="Side view of the robot with the pencil in front of it">
+  </figure>
+  <div class="wrap" style="margin-top:12px">
+    <table>
+      <thead><tr><th>What</th><th>Size</th></tr></thead>
+      <tbody>
+        <tr><td>Length, arm in the position shown</td><td class="num">28.3 cm</td></tr>
+        <tr><td>Width, with wheels</td><td class="num">16.5 cm</td></tr>
+        <tr><td>Height, with the laser</td><td class="num">30.3 cm</td></tr>
+        <tr><td>Body only</td><td class="num">20.4 × 11 × 5.4 cm</td></tr>
+        <tr><td>Arm, shoulder to wrist</td><td class="num">18 cm</td></tr>
+        <tr><td>Weight, estimated</td><td class="num">about 1.4 kg</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h2>2. The arm</h2>
+  <figure>
+    <img src="kuvat/kasi.jpg" width="1200" height="900" loading="lazy" alt="Slim white arm with thin orange rods, two servo covers at the shoulder and a small gripper with black fingers">
+    <figcaption>Both lifting servos sit at the shoulder. One moves the upper arm. The other moves the forearm through a thin rod.</figcaption>
+  </figure>
+  <ul>
+    <li><b>Light:</b> the moving part weighs about 140 grams, because the heavy servos stay at the bottom.</li>
+    <li><b>The gripper stays level:</b> two orange rods keep it pointing straight down, without a servo of its own.</li>
+    <li><b>Soft fingers:</b> they are printed from flexible plastic and bend around the thing they hold.</li>
+  </ul>
+  <figure>
+    <img src="kuvat/tarttuja.jpg" width="1200" height="900" loading="lazy" alt="Gripper with two orange gear fingers and two black soft fingers with slanted ribs">
+    <figcaption>The slanted ribs make the finger curl around an object when you press it.</figcaption>
+  </figure>
+  <p>These are calculated numbers, not test results:</p>
+  <div class="wrap">
+    <table>
+      <thead><tr><th>Joint</th><th>Needed with 250 g</th><th>Servo maximum at 5 V</th></tr></thead>
+      <tbody>
+        <tr><td>Shoulder</td><td class="num">3.4 kg·cm</td><td class="num">9.4 kg·cm</td></tr>
+        <tr><td>Elbow</td><td class="num">3.1 kg·cm</td><td class="num">9.4 kg·cm</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The grip is the weakest point. <b>Plan for things up to about 150 grams and 6 cm wide</b>, such as a small toy, a sock or a ball. The arm itself could carry 250 grams.</p>
+  <div class="note"><b>It picks things up from the floor, just in front of the robot.</b> It does not reach a table. The code must keep the upper arm at least 31° above level, because the rods touch the shoulder below that.</div>
+  <h2>3. Parts to buy</h2>
+  <figure>
+    <img src="kuvat/kaikki.jpg" width="1100" height="1380" loading="lazy" alt="The robot, a pencil and every part laid out on a table at the same scale">
+    <figcaption>Everything at the same scale.</figcaption>
+  </figure>
+  <div class="wrap" style="margin-top:12px">
+    <table class="parts">
+      <thead><tr><th>Picture</th><th>Part</th><th>What it does</th><th>Price</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="pic"><img src="kuvat/esp32.jpg" width="800" height="600" loading="lazy" alt="3D picture of ESP32 board, 38 pins"></td>
+          <td><b>ESP32 board, 38 pins</b><br><a href="https://www.aliexpress.com/item/1005006140555903.html">Product page</a><br>1 pc. Choose <b>ESP CP2102 MICRO 38P</b></td>
+          <td><b>Main brain.</b> Runs the code and connects to your phone over Wi-Fi.<br><span class="mut">55 × 28 mm</span></td>
+          <td class="num">€3.75 *</td>
+        </tr>
+        <tr>
+          <td class="pic"><img src="kuvat/pca9685.jpg" width="800" height="600" loading="lazy" alt="3D picture of PCA9685 servo driver"></td>
+          <td><b>PCA9685 servo driver</b><br><a href="https://www.aliexpress.com/wholesale?SearchText=PCA9685+servo+driver">Search</a><br>1 pc. Choose one with <b>pins already soldered</b></td>
+          <td><b>Controls all five servos.</b> The servo plugs push straight onto it.<br><span class="mut">62 × 25 mm</span></td>
+          <td class="num">€3–4</td>
+        </tr>
+        <tr>
+          <td class="pic"><img src="kuvat/mg996r.jpg" width="800" height="600" loading="lazy" alt="3D picture of three MG996R servos"></td>
+          <td><b>MG996R servo, 180°</b><br><a href="https://www.aliexpress.com/wholesale?SearchText=MG996R+servo+180">Search</a><br>3 pcs. <b>Not</b> the 360° version</td>
+          <td><b>Turn and lift the arm.</b> One is under the round base and two are at the shoulder.<br><span class="mut">41 × 20 × 43 mm</span></td>
+          <td class="num">€12–18</td>
+        </tr>
+        <tr>
+          <td class="pic"><img src="kuvat/mg92b.jpg" width="800" height="600" loading="lazy" alt="3D picture of the MG92B servo"></td>
+          <td><b>MG92B servo, 180°</b><br><a href="https://www.aliexpress.com/wholesale?SearchText=MG92B+servo+180">Search</a><br>1 pc. <b>Not</b> the 360° version</td>
+          <td><b>Opens and closes the fingers.</b><br><span class="mut">23 × 12 × 31 mm</span></td>
+          <td class="num">€6–12</td>
+        </tr>
+        <tr>
+          <td class="pic"><img src="kuvat/servos.jpg" width="800" height="600" loading="lazy" alt="3D picture of the MG90S servo"></td>
+          <td><b>MG90S servo, 180°</b><br><a href="https://www.aliexpress.com/wholesale?SearchText=MG90S+servo+180">Search</a><br>1 pc</td>
+          <td><b>Tilts the camera.</b><br><span class="mut">23 × 12 × 32 mm</span></td>
+          <td class="num">€3–4</td>
+        </tr>
+        <tr>
+          <td class="pic"><img src="kuvat/horns.jpg" width="800" height="600" loading="lazy" alt="3D picture of three round metal horns"></td>
+          <td><b>Round metal servo horns, 25T</b><br><a href="https://www.aliexpress.com/wholesale?SearchText=25T+metal+servo+horn+round+disc+M3">Search</a><br>3 pcs, 20 mm wide, with M3 holes</td>
+          <td><b>Connect the big servos to the arm parts.</b> Plastic horns would break.<br><span class="mut">20 mm</span></td>
+          <td class="num">€3–5</td>
+        </tr>
+        <tr>
+          <td class="pic"><img src="kuvat/motors.jpg" width="800" height="600" loading="lazy" alt="3D picture of TT gear motors and wheels"></td>
+          <td><b>TT gear motors and wheels</b><br><a href="https://www.aliexpress.com/wholesale?SearchText=TT+gear+motor+wheel+with+wires">Search</a><br>4 motors + 4 wheels. Choose motors with <b>wires already attached</b></td>
+          <td><b>Drive the car.</b><br><span class="mut">motor 70 × 22 × 19 mm<br>wheel 65 mm</span></td>
+          <td class="num">€8–12</td>
+        </tr>
+        <tr>
+          <td class="pic"><img src="kuvat/l298n.jpg" width="800" height="600" loading="lazy" alt="3D picture of L298N motor driver"></td>
+          <td><b>L298N motor driver</b><br><a href="https://www.aliexpress.com/wholesale?SearchText=L298N+motor+driver+module">Search</a><br>1 pc</td>
+          <td><b>Feeds the motors.</b> Wires fasten with screws.<br><span class="mut">43 × 43 × 27 mm</span></td>
+          <td class="num">€2–3</td>
+        </tr>
+        <tr>
+          <td class="pic"><img src="kuvat/bec.jpg" width="800" height="600" loading="lazy" alt="3D picture of the big BEC"></td>
+          <td><b>Big BEC, 5 V, 8 A or more</b><br><a href="https://www.aliexpress.com/wholesale?SearchText=UBEC+5V+8A+2S+servo">Search</a><br>1 pc. Input must accept <b>2S (7.4 V)</b></td>
+          <td><b>Feeds the five servos.</b> They need a lot of current when they lift.<br><span class="mut">size varies</span></td>
+          <td class="num">€8–20</td>
+        </tr>
+        <tr>
+          <td class="pic"><img src="kuvat/ubec.jpg" width="800" height="600" loading="lazy" alt="3D picture of the small UBEC"></td>
+          <td><b>UBEC 5 V / 3 A</b><br><a href="https://www.aliexpress.com/wholesale?SearchText=UBEC+5V+3A">Search</a><br>1 pc</td>
+          <td><b>Feeds the ESP32, the camera and the voice unit.</b><br><span class="mut">43 × 17 × 7 mm</span></td>
+          <td class="num">€3–5</td>
+        </tr>
+        <tr>
+          <td class="pic"><img src="kuvat/battery.jpg" width="800" height="600" loading="lazy" alt="3D picture of Battery box and two 18650 cells"></td>
+          <td><b>Battery box and two 18650 cells</b><br><a href="https://www.aliexpress.com/wholesale?SearchText=2x18650+battery+box+series+7.4V+switch">Search box</a><br>1 box (<b>7.4 V, series, with switch</b>) + 2 cells rated for <b>10 A or more</b>. Buy the cells from a local shop</td>
+          <td><b>Power for the whole robot.</b><br><span class="mut">77 × 41 × 21 mm</span></td>
+          <td class="num">€12–18</td>
+        </tr>
+        <tr>
+          <td class="pic"><img src="kuvat/charger.jpg" width="800" height="600" loading="lazy" alt="3D picture of 18650 charger"></td>
+          <td><b>18650 charger</b><br><a href="https://www.aliexpress.com/wholesale?SearchText=18650+charger+2+slot">Search</a><br>1 pc</td>
+          <td><b>Charges the cells</b> outside the robot.<br><span class="mut">size varies</span></td>
+          <td class="num">€4–6</td>
+        </tr>
+        <tr>
+          <td class="pic"><img src="kuvat/wires.jpg" width="800" height="600" loading="lazy" alt="3D picture of Jumper wires, 3 types"></td>
+          <td><b>Jumper wires, 3 types</b><br><a href="https://www.aliexpress.com/item/1005003252697731.html">Product page</a><br>1 set (same as Desk Buddy)</td>
+          <td><b>Connect the boards.</b> Push on by hand.<br><span class="mut">20 cm</span></td>
+          <td class="num">€13.13 *</td>
+        </tr>
+        <tr>
+          <td class="pic"><img src="kuvat/screws.jpg" width="800" height="600" loading="lazy" alt="3D picture of M3 screws and nuts"></td>
+          <td><b>M3 screws and nuts</b><br><a href="https://www.aliexpress.com/wholesale?SearchText=M3+screw+nut+assortment+kit">Search</a><br>1 kit with <b>8, 10, 12, 16, 20, 25 and 30 mm</b> screws, and about 20 <b>lock nuts</b></td>
+          <td><b>Hold the printed parts together.</b> Lock nuts stay in place in the moving joints.<br><span class="mut">M3</span></td>
+          <td class="num">€4–7</td>
+        </tr>
+        <tr>
+          <td class="pic"><img src="kuvat/cable.jpg" width="800" height="600" loading="lazy" alt="3D picture of USB-C to micro-USB data cable"></td>
+          <td><b>USB-C to micro-USB data cable</b><br>1 pc (same as Desk Buddy)</td>
+          <td><b>Uploads the code</b> from the MacBook.</td>
+          <td class="num">€3–5</td>
+        </tr>
+        <tr>
+          <td class="pic"><img src="kuvat/camera.jpg" width="800" height="600" loading="lazy" alt="3D picture of ESP32-CAM with USB base"></td>
+          <td><b>ESP32-CAM with USB base</b><br><a href="https://www.aliexpress.com/wholesale?SearchText=ESP32-CAM+MB">Search</a><br>1 pc</td>
+          <td><b>The eye.</b> Sends pictures over Wi-Fi. See section 7.<br><span class="mut">40 × 27 mm</span></td>
+          <td class="num">€8–10</td>
+        </tr>
+        <tr>
+          <td class="pic"><img src="kuvat/voice.jpg" width="800" height="600" loading="lazy" alt="3D picture of the voice unit"></td>
+          <td><b>Voice unit, M5Stack Atom</b><br><a href="https://www.aliexpress.com/wholesale?SearchText=M5Stack+Atom+EchoS3R">Search</a><br>1 pc. Choose <b>Atom EchoS3R</b> (also sold as Atom VoiceS3R). The older Atom Echo fits too, but its speaker is weaker</td>
+          <td><b>Ears and mouth.</b> A microphone, a speaker and Wi-Fi in one ready-made cube.<br><span class="mut">24 × 24 × 17 mm</span></td>
+          <td class="num">€13–18</td>
+        </tr>
+        <tr>
+          <td class="pic"><img src="kuvat/sonar.jpg" width="800" height="600" loading="lazy" alt="3D picture of the distance sensor"></td>
+          <td><b>HC-SR04P distance sensor</b><br><a href="https://www.aliexpress.com/wholesale?SearchText=HC-SR04P+3.3V">Search</a><br>1 pc. The name must end in <b>P</b> (works with 3.3 V)</td>
+          <td><b>Stops the car</b> before it hits something.<br><span class="mut">45 × 20 mm</span></td>
+          <td class="num">€1–2</td>
+        </tr>
+        <tr>
+          <td class="pic"><img src="kuvat/laser.jpg" width="800" height="600" loading="lazy" alt="3D picture of the LD19 laser scanner"></td>
+          <td><b>Laser scanner (lidar), LDROBOT LD19</b><br><a href="https://www.aliexpress.com/wholesale?SearchText=LDROBOT+LD19+lidar">Search</a><br>1 pc. Also sold as <b>D300 kit</b>. Choose one that includes a cable with push-on plugs</td>
+          <td><b>Maps your home.</b> It spins around and measures the distance to the walls, up to 12 m away.<br><span class="mut">39 × 39 × 34 mm</span></td>
+          <td class="num">€60–110</td>
+        </tr>
+        <tr>
+          <td class="pic"><img src="kuvat/imu.jpg" width="800" height="600" loading="lazy" alt="3D picture of the gyro board"></td>
+          <td><b>Gyro board, GY-521 (MPU6050)</b><br><a href="https://www.aliexpress.com/wholesale?SearchText=GY-521+MPU6050+soldered">Search</a><br>1 pc. Choose one with <b>pins already soldered</b></td>
+          <td><b>Feels how much the robot turns.</b> This keeps the map straight.<br><span class="mut">21 × 16 mm</span></td>
+          <td class="num">€2–4</td>
+        </tr>
+        <tr>
+          <td class="pic"><img src="kuvat/ycable.jpg" width="800" height="600" loading="lazy" alt="3D picture of the Y-cable"></td>
+          <td><b>Servo Y-cable</b><br><a href="https://www.aliexpress.com/wholesale?SearchText=servo+Y+cable+JR">Search</a><br>2 pcs. One female plug, two male plugs</td>
+          <td><b>Splits the power</b> from the small UBEC to the ESP32, the camera and the voice unit.<br><span class="mut">about 15 cm</span></td>
+          <td class="num">€2–4</td>
+        </tr>
+        <tr>
+          <td class="pic"><img src="kuvat/ext.jpg" width="800" height="600" loading="lazy" alt="3D picture of the extension cables"></td>
+          <td><b>Servo extension cables, 30 cm</b><br><a href="https://www.aliexpress.com/wholesale?SearchText=servo+extension+cable+30cm+JR">Search</a><br>3–4 pcs</td>
+          <td><b>Make the servo wires long enough</b> to run inside the arm down to the body.<br><span class="mut">30 cm</span></td>
+          <td class="num">€3–5</td>
+        </tr>
+        <tr>
+          <td class="pic"><img src="kuvat/sormi.jpg" width="800" height="600" loading="lazy" alt="3D picture of the soft fingers"></td>
+          <td><b>Flexible filament, TPU 95A</b><br><a href="https://www.aliexpress.com/wholesale?SearchText=TPU+95A+filament+1.75+250g">Search</a><br>A small roll is enough. Both fingers use about 20 g. Check that your printer can print TPU</td>
+          <td><b>Makes the soft fingers.</b><br><span class="mut">1.75 mm</span></td>
+          <td class="num">€8–20</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <p><b>Total about €185–309.</b> If you already have the Desk Buddy parts, you have the wires and cable, so it is <b>about €169–291</b>.</p>
+  <p><b>You can start cheaper:</b> leave out the laser scanner, the gyro and the voice unit at first. You can still drive the robot from your phone and add them later.</p>
+  <p class="mut">* Price seen on AliExpress in December 2026. All other prices are estimates. Check the import charge in the cart before you pay.</p>
+  <div class="note"><b>Be careful with 18650 cells.</b> Buy real brand-name cells from a local shop, use a proper charger, and never let the red and black wires touch. Do not charge them unattended.</div>
+
+  <h2>4. Parts to 3D print</h2>
+  <figure>
+    <img src="kuvat/tulosteet.jpg" width="1200" height="1200" loading="lazy" alt="The printed parts laid out on a table">
+  </figure>
+  <div class="wrap" style="margin-top:12px">
+    <table>
+      <thead><tr><th>File</th><th>What it is</th><th>Size (mm)</th><th>Colour</th></tr></thead>
+      <tbody>
+        <tr><td>1_chassis.stl</td><td>Body that holds the motors, battery and boards</td><td class="num">204 × 110 × 51</td><td>orange</td></tr>
+        <tr><td>2_top_plate.stl</td><td>Lid of the body</td><td class="num">204 × 110 × 3</td><td>white</td></tr>
+        <tr><td>3_turntable.stl</td><td>Round base that turns the arm</td><td class="num">86 × 86 × 22</td><td>orange</td></tr>
+        <tr><td>4_shoulder.stl</td><td>Shoulder that holds the two lifting servos</td><td class="num">62 × 49 × 66</td><td>white</td></tr>
+        <tr><td>5_upper_arm.stl</td><td>Hollow upper arm</td><td class="num">122 × 36 × 10</td><td>white</td></tr>
+        <tr><td>6_forearm.stl</td><td>Hollow forearm</td><td class="num">143 × 28 × 10</td><td>white</td></tr>
+        <tr><td>7_gripper_body.stl</td><td>Body of the gripper</td><td class="num">84 × 40 × 27</td><td>white</td></tr>
+        <tr><td>8_finger_servo.stl</td><td>Gear finger turned by the servo</td><td class="num">26 × 43 × 8</td><td>orange</td></tr>
+        <tr><td>9_finger_free.stl</td><td>Gear finger turned by the other one</td><td class="num">26 × 43 × 8</td><td>orange</td></tr>
+        <tr><td>10_camera_mast.stl</td><td>Hollow camera stand</td><td class="num">197 × 71 × 42</td><td>orange</td></tr>
+        <tr><td>11_camera_box.stl</td><td>Camera box</td><td class="num">73 × 52 × 40</td><td>orange</td></tr>
+        <tr><td>12_camera_back.stl</td><td>Back cover of the camera box</td><td class="num">73 × 52 × 5</td><td>white</td></tr>
+        <tr><td>13_sensor_holder.stl</td><td>Holder for the distance sensor</td><td class="num">34 × 104 × 40</td><td>orange</td></tr>
+        <tr><td>14_board_cover.stl</td><td><b>Cover</b> for the servo board</td><td class="num">64 × 68 × 31</td><td>orange</td></tr>
+        <tr><td>15_upper_arm_cover.stl</td><td><b>Cover</b> for the upper arm</td><td class="num">122 × 36 × 3</td><td>white</td></tr>
+        <tr><td>16_forearm_cover.stl</td><td><b>Cover</b> for the forearm</td><td class="num">116 × 28 × 3</td><td>white</td></tr>
+        <tr><td>17_mast_cover.stl</td><td><b>Cover</b> for the camera stand</td><td class="num">193 × 71 × 4</td><td>orange</td></tr>
+        <tr><td>18_camera_servo_cover.stl</td><td><b>Cover</b> for the camera servo</td><td class="num">41 × 17 × 25</td><td>orange</td></tr>
+        <tr><td>19_shoulder_cover.stl</td><td><b>Cover</b> for a shoulder servo. <b>Print 2</b></td><td class="num">61 × 26 × 33</td><td>orange</td></tr>
+        <tr><td>20_gripper_cover.stl</td><td><b>Cover</b> for the gripper servo</td><td class="num">38 × 40 × 22</td><td>orange</td></tr>
+        <tr><td>21_crank.stl</td><td>Crank on the elbow servo</td><td class="num">54 × 26 × 5</td><td>orange</td></tr>
+        <tr><td>22_laser_shelf.stl</td><td>Shelf for the laser scanner, above the camera</td><td class="num">44 × 71 × 12</td><td>orange</td></tr>
+        <tr><td>23_drive_rod.stl</td><td>Rod that moves the forearm</td><td class="num">100 × 10 × 3</td><td>orange</td></tr>
+        <tr><td>24_level_rod.stl</td><td>Rod that keeps the gripper level. <b>Print 2</b></td><td class="num">100 × 10 × 4</td><td>orange</td></tr>
+        <tr><td>26_elbow_triangle.stl</td><td>Triangle that joins the two level rods</td><td class="num">53 × 38 × 4</td><td>orange</td></tr>
+        <tr><td>27_soft_finger.stl</td><td>Soft finger. <b>Print 2 from TPU</b></td><td class="num">17 × 66 × 18</td><td>black</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><b>Settings:</b> 0.2 mm layer height, 20% infill. Use <b>PETG and 5 walls for parts 3–9, 21, 23, 24 and 26</b>, because they carry the load. Print the soft fingers from <b>TPU</b>, slowly, with 2 walls and 10% infill. PLA and 3 walls are enough for the rest. The files are already oriented for printing. Print one of each, except where the table says 2. There is no file number 25. The body needs a print bed at least 21 cm long. Pick any colours you like.</p>
+  <div class="note"><b>Print the shoulder (4) and the upper arm (5) first.</b> Test a big servo in the shoulder and a metal horn in the upper arm. These parts have not been test-printed, and parts from different sellers vary a little. If something does not fit, measure it and have the files corrected before you print the large body.</div>
+
+  <h2>5. What goes inside</h2>
+  <figure>
+    <img src="kuvat/sisalla.jpg" width="1200" height="800" loading="lazy" alt="Open body seen from above with four motors, battery box, motor driver and ESP32">
+    <figcaption>The body without its lid: battery box at the back with the big BEC on top, red L298N in the middle, ESP32 and the small UBEC at the front. The small blue gyro board is between the L298N and the ESP32. The weight at the back keeps the robot from tipping forward.</figcaption>
+  </figure>
+
+  <h2>6. Hidden wires</h2>
+  <figure>
+    <img src="kuvat/johdot.jpg" width="1200" height="900" loading="lazy" alt="The robot with its covers removed, showing the wires inside the hollow arm and camera stand">
+    <figcaption>The covers are off in this picture, so you can see where the wires run.</figcaption>
+  </figure>
+  <figure style="margin-top:12px">
+    <img src="kuvat/takaa.jpg" width="1200" height="900" loading="lazy" alt="The finished robot from behind with no visible wires">
+    <figcaption>The same robot with the covers on, seen from behind.</figcaption>
+  </figure>
+  <ul>
+    <li><b>Arm:</b> the arm parts are hollow. Lay the wires in the groove, then press the cover on.</li>
+    <li><b>Joints:</b> each joint has a round space inside. Leave one loose loop of wire there so the joint can turn.</li>
+    <li><b>Camera and laser:</b> the wires go down inside the stand and into the body.</li>
+    <li><b>Boards:</b> the servo board sits under its own cover. Everything else is inside the body.</li>
+  </ul>
+  <p>The covers press into place. If one feels loose, add a small piece of double-sided tape, so you can still open it later.</p>
+  <div class="note"><b>Test every servo before you close the covers.</b> Turn each joint slowly by hand first and check that no wire gets tight or pinched.</div>
+
+  <h2>7. The camera</h2>
+  <figure>
+    <img src="kuvat/kamera.jpg" width="1200" height="900" loading="lazy" alt="Orange camera box tilted downward in its stand, with the black laser scanner on top">
+    <figcaption>The camera box is 52 × 73 mm. The camera board inside it is 27 × 40 mm, and the lens itself is only about 8 mm wide.</figcaption>
+  </figure>
+  <p>The <b>ESP32-CAM</b> is a camera and a small Wi-Fi computer on one board. It takes a picture and sends it over Wi-Fi to your Mac. A program on the Mac can then ask an AI what is in the picture and tell the robot what to do. The camera does not understand pictures by itself.</p>
+  <figure>
+    <img src="kuvat/kamera_nakee.jpg" width="1200" height="900" loading="lazy" alt="View from the camera: the soft fingers beside the robot body">
+    <figcaption>Roughly what the camera sees, simulated from the 3D model with a 65° lens. The arm is turned 40° to the left.</figcaption>
+  </figure>
+  <figure style="margin-top:12px">
+    <img src="kuvat/kamera_osat.jpg" width="1200" height="800" loading="lazy" alt="Camera stand, back cover, camera board and camera box shown apart">
+    <figcaption>From left to right: stand, back cover, camera board and box.</figcaption>
+  </figure>
+  <ul>
+    <li><b>Tilt:</b> a servo turns the camera. It looks down at about 38° when the arm works, and forward when the car drives.</li>
+    <li><b>Mounting:</b> the board sits in a pocket behind the lens hole. Hold it with a strip of double-sided tape.</li>
+    <li><b>Cable and air:</b> the wires leave through a hidden hole beside the hinge. Slots in the back cover let heat out.</li>
+    <li><b>Code:</b> upload it through the USB base before you put the board in the box. The base stays on your desk.</li>
+  </ul>
+  <p><b>The robot should pick things up from its front left side</b>, with the arm turned 30–45° to the left. When the arm points straight ahead, the shoulder hides the fingers from the camera.</p>
+  <div class="note"><b>The camera needs steady power.</b> If it keeps restarting when the arm moves, check the Y-cable first. The camera and the voice unit must get their power from the small UBEC, not from the servo board.</div>
+
+  <h2>8. Talking to it</h2>
+  <figure>
+    <img src="kuvat/etu.jpg" width="1200" height="800" loading="lazy" alt="Voice unit on the camera stand and the distance sensor at the front">
+    <figcaption>The voice unit sits on the camera stand with double-sided tape. The two round eyes at the front are the distance sensor.</figcaption>
+  </figure>
+  <ol>
+    <li>You press the button and say: <b>“Go to the kitchen.”</b></li>
+    <li>The voice unit sends the sound over Wi-Fi to your Mac.</li>
+    <li>The Mac turns the speech into text. Finnish works too.</li>
+    <li>An AI works out what you mean and picks a command.</li>
+    <li>The robot answers through its speaker and starts driving.</li>
+  </ol>
+  <p><b>When the robot is in another room,</b> it cannot hear you. Its small microphone only works well up close. Then you give the command from your phone or your Mac.</p>
+
+  <h2>9. How it maps your home</h2>
+  <figure>
+    <img src="kuvat/huone.jpg" width="1200" height="800" loading="lazy" alt="The robot in front of a doorway, with red lines showing the laser measuring the walls">
+    <figcaption>The red lines show where the laser measures. In real life you cannot see the laser.</figcaption>
+  </figure>
+  <p>The laser scanner spins about 10 times per second and measures the distance to everything around it. Robot vacuum cleaners work the same way. A mapping program on your Mac joins the measurements into a map. <b>You do not need any markers or QR codes.</b></p>
+  <figure>
+    <img src="kuvat/kartta.jpg" width="1200" height="900" loading="lazy" alt="Example floor map with a kitchen, living room, bedroom and my room, and the route of the robot in orange">
+    <figcaption>Example of a finished map, simulated for an invented home. Black is walls and furniture, grey is unknown and orange is the route.</figcaption>
+  </figure>
+  <ol>
+    <li><b>First drive:</b> the robot drives slowly through the open doors and draws the map. Stay with it this time.</li>
+    <li><b>You name the rooms once:</b> click a room on the map and write “Kitchen”. The laser sees walls, but it does not know what a room is called.</li>
+    <li><b>You say:</b> “Go to the kitchen.”</li>
+    <li>The Mac plans the route on the map and the robot drives there.</li>
+    <li>If something is in the way, the robot goes around it or stops.</li>
+  </ol>
+  <div class="wrap">
+    <table>
+      <thead><tr><th>Stage</th><th>What it can do</th><th>Difficulty</th></tr></thead>
+      <tbody>
+        <tr><td><b>1. You drive</b></td><td>You steer from your phone and see the camera picture.</td><td>Easy</td></tr>
+        <tr><td><b>2. You talk</b></td><td>“Forward”, “turn left”, “pick that up”. It answers you.</td><td>Medium</td></tr>
+        <tr><td><b>3. You drive, it draws</b></td><td>The map appears on the Mac while you steer.</td><td>Hard</td></tr>
+        <tr><td><b>4. It drives by itself</b></td><td>It explores your home, and later goes to the room you name.</td><td>Very hard</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <ul>
+    <li><b>Height:</b> the laser sees only what is about 29 cm above the floor. The distance sensor at the front looks for lower things, but it can miss cables, socks and thin legs.</li>
+    <li><b>Glass and mirrors</b> can confuse the laser.</li>
+    <li><b>Doors</b> must be open. Thresholds over about 1 cm may stop it.</li>
+    <li><b>Wi-Fi</b> must reach every room, and the Mac must be awake.</li>
+    <li><b>The arm</b> must be bent and raised while it drives. It must also go up before it turns sideways.</li>
+    <li><b>Privacy:</b> it has a camera, a microphone and a map of your home. Keep it on your home Wi-Fi only, and tell the people you live with.</li>
+  </ul>
+  <div class="note"><b>Block the stairs before it drives by itself.</b> Neither the laser nor the distance sensor can see a drop.</div>
+
+  <h2>10. Wiring</h2>
+  <div class="wrap">
+    <table>
+      <thead><tr><th>From</th><th>To</th><th>How</th></tr></thead>
+      <tbody>
+        <tr><td><span class="dot" style="background:#d32f2f"></span>Battery box red</td><td>L298N <b>12V</b></td><td>screw</td></tr>
+        <tr><td><span class="dot" style="background:#222"></span>Battery box black</td><td>L298N <b>GND</b></td><td>screw</td></tr>
+        <tr><td><span class="dot" style="background:#d32f2f"></span>Big BEC and small UBEC, input red / black</td><td>Battery box red / black (same L298N screws)</td><td>screw</td></tr>
+        <tr><td><span class="dot" style="background:#e7b400"></span>Two left motors</td><td>L298N <b>OUT1</b> and <b>OUT2</b></td><td>screw</td></tr>
+        <tr><td><span class="dot" style="background:#e7b400"></span>Two right motors</td><td>L298N <b>OUT3</b> and <b>OUT4</b></td><td>screw</td></tr>
+        <tr><td><span class="dot" style="background:#222"></span>Big BEC, output red / black</td><td>PCA9685 green screw terminal <b>V+</b> / <b>GND</b></td><td>screw</td></tr>
+        <tr><td><span class="dot" style="background:#1c4fd6"></span>Servos: turn, shoulder, elbow, gripper, camera tilt</td><td>PCA9685 <b>channels 0, 1, 2, 3, 4</b></td><td>plug</td></tr>
+        <tr><td><span class="dot" style="background:#d32f2f"></span>ESP32 <b>5V</b> / <b>GND</b></td><td>Second Y-cable, <b>male plug</b>, red / black</td><td>female–female</td></tr>
+        <tr><td><span class="dot" style="background:#222"></span>PCA9685 GND</td><td>ESP32 <b>GND</b></td><td>female–female</td></tr>
+        <tr><td><span class="dot" style="background:#f28c18"></span>PCA9685 VCC</td><td>ESP32 <b>3V3</b></td><td>female–female</td></tr>
+        <tr><td><span class="dot" style="background:#2e7d32"></span>PCA9685 SDA / SCL</td><td>ESP32 <b>21</b> / <b>22</b></td><td>female–female</td></tr>
+        <tr><td><span class="dot" style="background:#6b4423"></span>L298N IN1, IN2, IN3, IN4</td><td>ESP32 <b>25, 26, 32, 33</b></td><td>female–female</td></tr>
+        <tr><td><span class="dot" style="background:#222"></span>L298N GND</td><td>ESP32 <b>GND</b> (another GND pin)</td><td>male–female</td></tr>
+        <tr><td><span class="dot" style="background:#222"></span>Small UBEC, output plug</td><td>First Y-cable, <b>first male plug</b></td><td>plug</td></tr>
+        <tr><td><span class="dot" style="background:#d32f2f"></span>Camera <b>5V</b> / <b>GND</b></td><td>First Y-cable, <b>second male plug</b>, red / black</td><td>female–female</td></tr>
+        <tr><td><span class="dot" style="background:#d32f2f"></span>Second Y-cable, <b>female plug</b></td><td>First Y-cable, <b>female plug</b>, matching colours</td><td>male–male</td></tr>
+        <tr><td><span class="dot" style="background:#d32f2f"></span>Voice unit <b>5V</b> / <b>GND</b></td><td>Second Y-cable, <b>other male plug</b>, red / black</td><td>female–female</td></tr>
+        <tr><td><span class="dot" style="background:#f28c18"></span>Distance sensor VCC / GND</td><td>PCA9685 <b>VCC</b> / <b>GND</b> at its other end</td><td>female–female</td></tr>
+        <tr><td><span class="dot" style="background:#2e7d32"></span>Distance sensor TRIG / ECHO</td><td>ESP32 <b>18</b> / <b>19</b></td><td>female–female</td></tr>
+        <tr><td><span class="dot" style="background:#d32f2f"></span>Laser 5V / GND</td><td>PCA9685 <b>channel 13</b>, middle pin / outer (GND) pin</td><td>male–female</td></tr>
+        <tr><td><span class="dot" style="background:#2e7d32"></span>Laser Tx (data)</td><td>ESP32 <b>16</b></td><td>male–female</td></tr>
+        <tr><td><span class="dot" style="background:#222"></span>Laser PWM</td><td>PCA9685 <b>channel 12</b>, outer (GND) pin</td><td>male–female</td></tr>
+        <tr><td><span class="dot" style="background:#f28c18"></span>Gyro VCC / GND</td><td>ESP32 <b>4</b> / PCA9685 <b>channel 14</b>, outer (GND) pin</td><td>female–female</td></tr>
+        <tr><td><span class="dot" style="background:#2e7d32"></span>Gyro SDA / SCL</td><td>PCA9685 <b>SDA</b> / <b>SCL</b> at its other end</td><td>female–female</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The wires from the gripper and the two shoulder servos need an extension cable. Put the joint inside the arm or the body.</p>
+  <p>Brown servo wires go to the GND side of the PCA9685, orange wires to the PWM side. Leave the small black jumper caps on the L298N.</p>
+  <div class="note"><b>Set the big BEC to 5 V before you connect it.</b> Many models can also give 6 V or more. <b>Switch the battery off and take the cells out before you touch any wires.</b> Also pull the wire off the ESP32 <b>5V</b> pin before you plug in the USB cable, and put it back afterwards.</div>
+
+  <h2>11. Build steps</h2>
+  <ol>
+    <li>Build the Desk Buddy first. It teaches the ESP32 and servos with fewer parts.</li>
+    <li>Order the parts and print the shoulder and the upper arm. Test that a big servo and a metal horn fit.</li>
+    <li>Print the rest of the parts.</li>
+    <li>Screw the four motors inside the body with 30 mm screws. Push the wheels on.</li>
+    <li>Place the battery box, L298N, ESP32, gyro board, big BEC and small UBEC in the body with double-sided tape. Put the battery box at the back.</li>
+    <li>Wire the motors and battery. Test that the car drives.</li>
+    <li>Set every servo to its middle position with code before you attach its arm.</li>
+    <li>Screw an MG996R into the lid, then add the turntable and shoulder. The other two MG996R servos go on the two sides of the shoulder.</li>
+    <li>Add the upper arm, the crank, the forearm, the gripper and last the thin rods. Tighten the lock nuts only until the joints still turn easily. <b>Pull the wires through each part before you screw it on.</b> Test each servo before the next.</li>
+    <li>Screw the camera stand onto the lid. Add the camera servo, the camera and the voice unit. Screw the laser shelf on top, pull the laser wires down inside the stand and fasten the laser with double-sided tape.</li>
+    <li>Screw the lid on. The two front screws (16 mm) also hold the distance sensor.</li>
+    <li>Slide the soft fingers onto the gear fingers and fasten them with screws. Test every joint without a load, then press the covers on.</li>
+    <li>Get driving from the phone to work first, then talking, then the map. Driving by itself comes last.</li>
+  </ol>
+  <p class="mut">The code for this robot has not been written yet. It is the next step once the parts are chosen.</p>
+</main>
+</body>
+</html>
