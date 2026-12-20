@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Arm control</title>
+<style>
+  :root{--bg:#f4f5f7;--card:#fff;--ink:#17191d;--mut:#5b626d;--line:#dfe2e7;--acc:#c2500c;--warn:#fff4e5}
+  @media (prefers-color-scheme:dark){:root{--bg:#121316;--card:#1b1d22;--ink:#eceef1;--mut:#a2a9b4;--line:#2f333b;--acc:#ff9752;--warn:#2e2417}}
+  :root[data-theme="light"]{--bg:#f4f5f7;--card:#fff;--ink:#17191d;--mut:#5b626d;--line:#dfe2e7;--acc:#c2500c;--warn:#fff4e5}
+  :root[data-theme="dark"]{--bg:#121316;--card:#1b1d22;--ink:#eceef1;--mut:#a2a9b4;--line:#2f333b;--acc:#ff9752;--warn:#2e2417}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:920px;margin:0 auto;padding:28px 16px 60px}
+  h1{font-size:1.9rem;line-height:1.2;margin:0 0 4px;text-wrap:balance}
+  h2{font-size:1.25rem;margin:40px 0 12px}
+  h3{font-size:1.05rem;margin:28px 0 10px}
+  p{margin:8px 0}
+  a{color:var(--acc)}
+  .mut{color:var(--mut)}
+  figure{margin:18px 0 0}
+  figure img{width:100%;height:auto;border-radius:12px;display:block}
+  figcaption{font-size:.88rem;color:var(--mut);margin-top:6px}
+  .wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+  table{border-collapse:collapse;width:100%}
+  th,td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--line)}
+  th{font-size:.85rem;color:var(--mut);font-weight:600}
+  tr:last-child td{border-bottom:0}
+  td.pic{width:190px}
+  td.pic img{width:170px;height:auto;border-radius:8px;display:block}
+  td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+  .note{background:var(--warn);border-radius:12px;padding:14px 16px;margin-top:16px}
+  ol{padding-left:22px}
+  li{margin:6px 0}
+  .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;border:1px solid var(--line)}
+  @media (max-width:620px){
+    .parts thead{display:none}
+    .parts tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}
+    .parts tr:last-child{border-bottom:0}
+    .parts td{display:block;border:0;padding:4px 12px;width:auto}
+    .parts td.pic img{width:100%}
+  }
+  .switch{display:flex;gap:8px;margin:0 0 24px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+  .switch a{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:48px;padding:8px 14px;border-radius:9px;text-align:center;text-decoration:none;color:var(--ink);font-weight:600;line-height:1.25}
+  .switch a span{font-size:.82rem;font-weight:400;color:var(--mut)}
+  .switch a:hover{background:var(--bg)}
+  .switch a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+  .switch a[aria-current]{background:#a8430a;color:#fff}
+  .switch a[aria-current] span{color:#fff}
+  main>.switch:last-child{margin:48px 0 0}
+  @media (max-width:620px){.switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px} .switch a{padding:8px 4px;font-size:.95rem} .switch a span{display:none}}
+  @media (max-width:620px){.wrap table{font-size:.9rem} .wrap th,.wrap td{padding:9px 8px}}
+</style>
+<style>
+  button{font:inherit;font-weight:600;min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+  button:hover:not(:disabled){border-color:var(--acc)} button:disabled{opacity:.45;cursor:default}
+  button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+  button.main{background:#a8430a;border-color:#a8430a;color:#fff}
+  #stop{background:#b3161b;border-color:#b3161b;color:#fff;font-size:1.25rem;width:100%;min-height:64px}
+  #stopbar{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px}
+  .card h2{margin:0 0 10px}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+  select{font:inherit;min-height:44px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+  label{display:inline-flex;align-items:center;gap:8px;min-height:44px} input[type=checkbox]{width:20px;height:20px;accent-color:#a8430a}
+  #heard{font-size:1.25rem;font-weight:600;min-height:1.9em;margin:10px 0 0;overflow-wrap:anywhere}
+  #msg{min-height:1.6em;margin:2px 0 0}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:14px} .cols .card{margin:14px 0 0} .cols+.card{margin-top:14px}
+  .moves{display:grid;grid-template-columns:repeat(3,1fr);gap:8px} .moves button{padding:8px 4px}
+  svg{width:100%;height:auto;display:block} .cal td{vertical-align:middle} .cal td:first-child{font-weight:600}
+  @media (max-width:720px){.cols{grid-template-columns:1fr;gap:0}}
+</style>
+</head>
+<body>
+<main>
+  <p><a href="voice-arm.html">← Back to the Voice Arm guide</a></p>
+  <h1>Voice Arm control</h1>
+  <p class="mut">Talk to the arm in Finnish or English, or use the buttons.</p>
+  <div id="stopbar"><button id="stop">STOP (Esc)</button></div>
+
+  <div class="card">
+    <h2>1. Connect</h2>
+    <div class="row"><button id="connect" class="main">Connect the arm by USB</button><button id="demo">Try without an arm</button></div>
+    <p id="conn" role="status">Not connected.</p>
+    <p><b>Before you press Start:</b> hold the arm near its rest pose: upper arm almost straight up, forearm forward and slightly down. Then take your hand away. The servos wake up one at a time and can jump.</p>
+    <div class="row"><button id="on" disabled>Start the servos</button><button id="off" disabled>Servos off</button><span class="mut">Hold the arm before you turn the servos off. It falls.</span></div>
+  </div>
+
+  <div class="cols">
+    <div class="card">
+      <h2>2. Talk</h2>
+      <div class="row"><button id="mic" class="main">Start listening</button>
+        <select id="lang" aria-label="Language"><option value="fi-FI">Suomi</option><option value="en-US">English</option></select></div>
+      <label><input type="checkbox" id="wake" checked> Say “robot” or “robotti” first</label>
+      <p id="heard" aria-live="polite"></p>
+      <p id="msg" role="status" class="mut">For example: “Robotti, avaa” or “Robot, open”.</p>
+      <p class="mut">Chrome usually sends the sound to Google to turn it into text. This page saves no sound.</p>
+    </div>
+    <div class="card">
+      <h2>Where the arm is</h2>
+      <svg viewBox="-110 0 320 270" role="img" aria-label="Side view of the arm"><g id="pic" fill="none" stroke-linecap="round" stroke-linejoin="round"></g></svg>
+      <p id="pos" class="mut"></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Buttons</h2>
+    <div class="moves" id="moves"></div>
+    <div class="row"><label>Speed <select id="speed"><option value="40">Slow</option><option value="70">Medium</option><option value="100">Fast</option></select></label></div>
+  </div>
+
+  <details class="card">
+    <summary><b>Fine-tune the servos</b></summary>
+    <p>Do this once after building. If a joint is a little off in the rest pose, press − or +. If a joint moves the wrong way, turn the servos off, tick Reverse and start again. Then save.</p>
+    <div class="wrap"><table class="cal"><thead><tr><th>Joint</th><th>Adjust</th><th>Reverse</th></tr></thead><tbody id="cal"></tbody></table></div>
+    <div class="row"><button id="save" disabled>Save in the arm</button></div>
+  </details>
+  <div class="note"><b>Voice stop is slow.</b> It can take a second or more and can fail. If something goes wrong, pull out the 5 V power plug. Keep fingers away from the joints.</div>
+</main>
+<script src="arm/kasky.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id), say = t => { $('msg').textContent = t; };
+let link = null, on = false, busy = false, token = 0, waiter = null, syncer = null;
+let S = { ...Arm.HOME, grip: 50 }, cal = [0, 0, 0, 0, 1, 1, 1, 1], spots = {};
+try { const o = JSON.parse(localStorage.getItem('armSpots') || '{}'); for (const n of [1, 2, 3]) if (o[n] && Arm.allowed(o[n])) spots[n] = { yaw: o[n].yaw, r: o[n].r, z: o[n].z }; } catch (e) {}
+
+// ---------- lines from the arm ----------
+function line(t) {
+  t = t.trim(); let m;
+  if ((m = t.match(/^S (-?[\d.]+) (-?[\d.]+) (-?[\d.]+) (-?[\d.]+) ([01]) ([01])$/))) { S = { yaw: +m[1], r: +m[2], z: +m[3], grip: +m[4] }; on = m[5] === '1'; if (syncer) syncer(true); }
+  else if ((m = t.match(/^K( -?\d+){8}$/))) cal = t.slice(2).split(' ').map(Number);
+  else if (t.startsWith('READY')) { if (on) { token++; busy = false; say('The arm restarted. Check its power, then start the servos again.'); } on = false; S = { ...Arm.HOME, grip: 50 }; if (waiter) waiter('ERR restart'); if (link) link.send('?'); }
+  else if (waiter && (t === 'DONE' || t.startsWith('ERR') || t === 'STOPPED')) waiter(t);
+  draw();
+}
+const ask = (t, ms = 9000) => new Promise(res => {          // one command, one answer
+  const k = setTimeout(() => { waiter = null; res('ERR no answer'); }, ms);
+  waiter = r => { clearTimeout(k); waiter = null; res(r); }; link.send(t);
+});
+const sync = ms => new Promise(res => { const k = setTimeout(() => { syncer = null; res(false); }, ms); syncer = () => { clearTimeout(k); syncer = null; res(true); }; link.send('?'); });
+const TXT = { 'ERR reach': 'That is outside the safe area.', 'ERR off': 'Start the servos first.', 'ERR no answer': 'The arm does not answer. Check the USB cable.', 'ERR restart': 'The arm restarted. Check its power, then start the servos again.', STOPPED: 'Stopped.' };
+
+async function run(c) {
+  if (!c) return;
+  if (c.cmd === 'stop') return stop();
+  if (!link) return say('Connect the arm first, or press “Try without an arm”.');
+  if (!on) return say('Start the servos first.');
+  if (busy) return say('Still moving. Wait, or press STOP.');
+  const p = Arm.plan(c, S, spots);
+  if (p.error) return say(p.error === 'empty' ? `Spot ${c.n} is empty. Save it first.` : 'The arm cannot go further that way.');
+  if (p.save) { spots[p.save] = { yaw: S.yaw, r: S.r, z: S.z }; try { localStorage.setItem('armSpots', JSON.stringify(spots)); } catch (e) {} draw(); return say(`Spot ${p.save} saved.`); }
+  const my = ++token; busy = true; draw(); say('Moving…');
+  for (const q of p.steps) {
+    const r = await ask(q.move ? `G ${q.move.yaw.toFixed(1)} ${q.move.r.toFixed(1)} ${q.move.z.toFixed(1)}` : `J ${q.grip}`);
+    if (my !== token) return;
+    if (r !== 'DONE') { busy = false; say(TXT[r] || r); if (link) await sync(1500); draw(); return; }
+    if (q.move) S = { ...S, ...q.move }; else S.grip = q.grip;
+    draw();
+  }
+  busy = false; draw(); say(p.short ? 'Done. That was as far as it can go.' : 'Done.');
+}
+async function stop() {
+  if (!link) return say('Not connected.');
+  const my = ++token; busy = true; link.send('STOP'); if (waiter) waiter('STOPPED'); say('Stopping…');
+  let ok = false; for (let i = 0; i < 4 && !ok; i++) { ok = await sync(500); if (my !== token) return; }
+  busy = false; say(ok ? 'Stopped. The arm holds its place.' : 'The arm does not answer. Pull out the 5 V power plug!'); draw();
+}
+async function simple(cmd, text) { if (!link || busy) return say(busy ? 'Still moving. Wait, or press STOP.' : 'Not connected.'); const my = ++token; busy = true; draw(); const r = await ask(cmd); if (link) await sync(1500); if (my !== token) return; busy = false; draw(); say(r === 'DONE' ? text : TXT[r] || r); }
+
+// ---------- USB and the pretend arm ----------
+async function usb() {
+  if (!('serial' in navigator)) return say('This browser cannot use USB. Open the page in Chrome on a computer.'), $('conn').textContent = 'USB needs Chrome or Edge on a computer.';
+  let port; try { port = await navigator.serial.requestPort(); } catch (e) { return; }
+  try { await port.open({ baudRate: 115200 }); } catch (e) { $('conn').textContent = 'Could not open the USB port. Close Arduino IDE’s Serial Monitor and try again.'; return; }
+  const w = port.writable.getWriter(), enc = new TextEncoder(), dec = new TextDecoder(), r = port.readable.getReader(); let buf = '';
+  const me = link = { send: t => w.write(enc.encode(t + '\n')).catch(() => {}) };
+  const gone = () => { if (link !== me) return; link = null; on = busy = false; token++; if (waiter) waiter('ERR no answer'); $('conn').textContent = 'The USB connection was lost. The arm stays where it is while its power is on.'; draw(); };
+  (async () => { try { for (;;) { const { value, done } = await r.read(); if (done) break; buf += dec.decode(value, { stream: true }); const a = buf.split('\n'); buf = a.pop().slice(-500); a.forEach(line); } } catch (e) {} gone(); })();
+  $('conn').textContent = 'Connecting…';
+  for (let i = 0; i < 8; i++) if (await sync(700)) { if (link === me) { $('conn').textContent = 'Connected.'; link.send('V ' + $('speed').value); draw(); } return; }
+  if (link === me) { $('conn').textContent = 'The board does not answer. Upload the arm program first.'; link = null; r.cancel().catch(() => {}); w.releaseLock(); port.close().catch(() => {}); draw(); }
+}
+function pretend() {
+  let s = { ...Arm.HOME, grip: 50 }, o = 0, t = null, v = .4, k = [0, 0, 0, 0, 1, -1, 1, 1];
+  const out = x => setTimeout(() => line(x), 5);
+  link = { send(c) {
+    const a = c.split(' '), n = a.slice(1).map(Number);
+    if (c === '?') { out(`S ${s.yaw.toFixed(1)} ${s.r.toFixed(1)} ${s.z.toFixed(1)} ${Math.round(s.grip)} ${o} ${t ? 1 : 0}`); return out('K ' + k.join(' ')); }
+    if (c === 'STOP') { clearInterval(t); t = null; return out('STOPPED'); }
+    if (c === 'ON') { if (!o) s = { ...Arm.HOME, grip: 50 }; o = 1; return setTimeout(() => line('DONE'), 600); }
+    if (c === 'OFF') { o = 0; return out('DONE'); }
+    if (a[0] === 'V') { v = n[0] / 100; return out('DONE'); }
+    if (a[0] === 'T' || a[0] === 'D') { k[n[0] + (a[0] === 'D' ? 4 : 0)] = n[1]; return out('DONE'); }
+    if (c === 'SAVE') return out('DONE');
+    const from = { ...s }, to = a[0] === 'G' ? { ...s, yaw: n[0], r: n[1], z: n[2] } : { ...s, grip: n[0] };
+    if (!Arm.allowed(to)) return out('ERR reach');
+    const T = Math.max(.2, Math.abs(to.yaw - from.yaw) / 60 * 1.6 / v, Math.hypot(to.r - from.r, to.z - from.z) / 70 / v, Math.abs(to.grip - from.grip) / 110), t0 = performance.now();
+    t = setInterval(() => { const x = Math.min(1, (performance.now() - t0) / 1000 / T), e = x * x * (3 - 2 * x); for (const q in s) s[q] = from[q] + (to[q] - from[q]) * e; S = { ...s }; draw(); if (x >= 1) { clearInterval(t); t = null; line('DONE'); } }, 30);
+  } };
+  $('conn').textContent = 'Pretend arm: nothing real moves.'; sync(1000).then(draw);
+}
+
+// ---------- listening ----------
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition; let rec = null, listening = false, fails = 0;
+function listen() {
+  if (!SR) return say('This browser cannot listen. Use Chrome.');
+  if (listening) { listening = false; rec.onend = null; rec.abort(); micText(); return say('Not listening.'); }
+  rec = new SR(); rec.lang = $('lang').value; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 3; let stopped = -1;
+  rec.onresult = e => {
+    fails = 0;
+    for (let i = e.resultIndex; i < e.results.length; i++) {
+      const a = e.results[i], t = a[0].transcript; $('heard').textContent = t;
+      let c = null; for (let j = 0; j < a.length && !c; j++) c = Arm.parse(a[j].transcript, $('wake').checked);
+      if (c && c.cmd === 'stop') { if (stopped !== i) { stopped = i; stop(); } continue; }     // stop does not wait for the end of the sentence
+      if (!a.isFinal || stopped === i) continue;
+      if (c) run(c); else say($('wake').checked && !Arm.parse(t, false) ? 'I did not understand that.' : $('wake').checked ? 'Say “robot” first.' : 'I did not understand that.');
+    }
+  };
+  rec.onerror = e => {
+    if (e.error === 'no-speech' || e.error === 'aborted') return;
+    const T = { 'not-allowed': 'Allow the microphone for this page in Chrome.', 'service-not-allowed': 'Speech is blocked in this browser.', 'audio-capture': 'No microphone found.', 'language-not-supported': 'This browser does not understand this language. Try English.', network: 'Speech needs the internet.' };
+    say(T[e.error] || 'Speech error: ' + e.error); if (e.error !== 'network' || ++fails > 3) listening = false;
+  };
+  rec.onend = () => { stopped = -1; if (listening) setTimeout(() => { if (listening) try { rec.start(); } catch (x) {} }, 250); else micText(); };
+  listening = true; fails = 0; micText(); say('Listening…');
+  try { rec.start(); } catch (x) { listening = false; micText(); say('Could not start the microphone.'); }
+}
+const micText = () => { $('mic').textContent = listening ? 'Stop listening' : 'Start listening'; };
+
+// ---------- page ----------
+const BTN = [['Left', { cmd: 'left', by: 15 }], ['Up', { cmd: 'up', by: 20 }], ['Right', { cmd: 'right', by: 15 }], ['Back', { cmd: 'back', by: 15 }], ['Down', { cmd: 'down', by: 20 }], ['Forward', { cmd: 'forward', by: 15 }], ['Open', { cmd: 'open' }], ['Rest pose', { cmd: 'home' }], ['Close', { cmd: 'close' }], ['Pick up', { cmd: 'pick' }], ['Wave', { cmd: 'wave' }], ['Put down', { cmd: 'place' }],
+  ...[1, 2, 3].map(n => ['Save spot ' + n, { cmd: 'save', n }]), ...[1, 2, 3].map(n => ['Go to spot ' + n, { cmd: 'spot', n }])];
+const mb = BTN.map(([t, c]) => { const b = document.createElement('button'); b.textContent = t; b.onclick = () => run(c); $('moves').append(b); return [b, c]; });
+const JO = ['Turn', 'Shoulder', 'Elbow', 'Gripper'], ci = JO.map((n, i) => {
+  const tr = document.createElement('tr'), a = document.createElement('td'), b = document.createElement('td'), c = document.createElement('td'), v = document.createElement('span'), x = document.createElement('input');
+  a.textContent = n; v.style.cssText = 'display:inline-block;min-width:3.2em;text-align:center'; x.type = 'checkbox'; x.setAttribute('aria-label', 'Reverse ' + n);
+  const mk = (t, d) => { const q = document.createElement('button'); q.textContent = t; q.setAttribute('aria-label', n + (d > 0 ? ' plus' : ' minus')); q.onclick = () => simple(`T ${i} ${Math.max(-300, Math.min(300, cal[i] + d))}`, 'Adjusted. Remember to save.'); return q; }, m = mk('−', -10), p = mk('+', 10);
+  x.onchange = () => simple(`D ${i} ${x.checked ? -cal[i + 4] : -cal[i + 4]}`, 'Direction changed. Remember to save.');
+  b.append(m, v, p); c.append(x); tr.append(a, b, c); $('cal').append(tr); return { v, x, m, p, std: i === 1 ? -1 : 1 };
+});
+const NS = 'http://www.w3.org/2000/svg';
+function draw() {
+  const D = Math.PI / 180, dz = S.z - 139.5, d = Math.hypot(S.r, dz), b = Math.atan2(dz, S.r), h = Math.acos(Math.min(1, d / 180)), Y = z => 262 - z, ex = 90 * Math.cos(b + h), ez = 139.5 + 90 * Math.sin(b + h), o = 5 + 14 * S.grip / 100;
+  const P = [['M-70 262V192H86V262Z', 'var(--acc)', 3], ['M-22 192L-12 122H12L22 192', 'var(--mut)', 3], [`M0 122.5L${ex} ${Y(ez)}L${S.r} ${Y(S.z)}`, 'var(--ink)', 9], [`M${S.r} ${Y(S.z)}h20v45M${S.r + 20} ${Y(S.z - 45)}l${-o} 25l${o - 3} 45M${S.r + 20} ${Y(S.z - 45)}l${o} 25l${3 - o} 45`, 'var(--acc)', 5], ['M-108 265H205', 'var(--line)', 3]];
+  $('pic').replaceChildren(...P.map(([q, c, w]) => { const e = document.createElementNS(NS, 'path'); e.setAttribute('d', q); e.style.stroke = c; e.setAttribute('stroke-width', w); return e; }));
+  $('pos').textContent = `Turned ${Math.abs(Math.round(S.yaw))}°${Math.abs(S.yaw) < .5 ? '' : S.yaw > 0 ? ' left' : ' right'}, gripper ${Math.round(S.grip)}% open. Servos ${on ? 'on' : 'off'}.`;
+  const ready = !!link && on && !busy; mb.forEach(([b, c]) => { b.disabled = !ready || (c.cmd === 'spot' && !spots[c.n]); });
+  $('on').disabled = !link || on || busy; $('off').disabled = !link || !on; $('save').disabled = !link || busy; $('connect').disabled = $('demo').disabled = !!link;
+  ci.forEach((q, i) => { q.v.textContent = cal[i]; q.x.checked = cal[i + 4] !== q.std; q.x.disabled = !link || on || busy; q.m.disabled = q.p.disabled = !ready; });
+}
+$('connect').onclick = usb; $('demo').onclick = pretend; $('stop').onclick = stop; $('mic').onclick = listen; $('save').onclick = () => simple('SAVE', 'Saved in the arm.');
+$('on').onclick = () => simple('ON', 'Servos on. The arm is ready.');
+$('off').onclick = async () => { if (busy) await stop(); simple('OFF', 'Servos off.'); };
+$('speed').onchange = () => { if (link) link.send('V ' + $('speed').value); };
+$('lang').onchange = () => { if (listening) { listen(); listen(); } };
+addEventListener('keydown', e => { if (e.key === 'Escape' && link) stop(); });
+draw();
+</script>
+</body>
+</html>

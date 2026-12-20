@@ -48,13 +48,13 @@
   .switch a[aria-current]{background:#a8430a;color:#fff}
   .switch a[aria-current] span{color:#fff}
   main>.switch:last-child{margin:48px 0 0}
-  @media (max-width:620px){.switch{gap:4px;padding:4px} .switch a{padding:8px 4px;font-size:.9rem} .switch a span{display:none}}
+  @media (max-width:620px){.switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px} .switch a{padding:8px 4px;font-size:.95rem} .switch a span{display:none}}
   @media (max-width:620px){.wrap table{font-size:.9rem} .wrap th,.wrap td{padding:9px 8px}}
 </style>
 </head>
 <body>
 <main>
-  <nav class="switch" aria-label="Choose a robot"><a href="index.html">Robot Arm Car<span>Big, with an arm</span></a><a href="drive-robot.html">Drive Robot<span>Small, drives around</span></a><a href="desk-buddy.html" aria-current="page">Desk Buddy<span>Sits on your desk</span></a></nav>
+  <nav class="switch" aria-label="Choose a robot"><a href="index.html">Robot Arm Car<span>Big, with an arm</span></a><a href="drive-robot.html">Drive Robot<span>Small, drives around</span></a><a href="desk-buddy.html" aria-current="page">Desk Buddy<span>Sits on your desk</span></a><a href="voice-arm.html">Voice Arm<span>Obeys your voice</span></a></nav>
   <h1>Desk Buddy</h1>
   <p class="mut">A small robot with eyes that blink, look around and react when you touch its head. It is about 11 cm high. The head is designed to turn, but the program does not move it yet. No soldering needed.</p>
 
@@ -156,7 +156,7 @@
   </ol>
   <p>The eyes should blink and look around. Touch the foil and the robot looks happy. After 45 seconds without a touch it gets sleepy. The program does not move the servo yet.</p>
 
-  <nav class="switch" aria-label="Choose a robot, bottom"><a href="index.html">Robot Arm Car<span>Big, with an arm</span></a><a href="drive-robot.html">Drive Robot<span>Small, drives around</span></a><a href="desk-buddy.html" aria-current="page">Desk Buddy<span>Sits on your desk</span></a></nav>
+  <nav class="switch" aria-label="Choose a robot, bottom"><a href="index.html">Robot Arm Car<span>Big, with an arm</span></a><a href="drive-robot.html">Drive Robot<span>Small, drives around</span></a><a href="desk-buddy.html" aria-current="page">Desk Buddy<span>Sits on your desk</span></a><a href="voice-arm.html">Voice Arm<span>Obeys your voice</span></a></nav>
 </main>
 </body>
 </html>
