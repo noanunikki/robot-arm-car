@@ -71,10 +71,10 @@
       <thead><tr><th>Picture</th><th>Part</th><th>What it does</th><th>Price</th></tr></thead>
       <tbody>
         <tr>
-          <td class="pic"><img src="kuvat/buddy_esp32.jpg" alt="Illustration of an ESP32 board with a screen"></td>
-          <td><b>ideaspark ESP32 + 0.96" OLED</b><br><a href="https://www.aliexpress.com/item/1005006269242344.html">Product page</a><br>1 pc</td>
-          <td><b>Brain and eyes.</b> A tiny computer with the screen already attached.</td>
-          <td class="num">€11.45</td>
+          <td class="pic"><img src="kuvat/buddy_esp32.jpg" alt="Illustration of a long ESP32 board with a screen, two rows of pins and a USB-C port"></td>
+          <td><b>ESP32 board with a 0.96" OLED screen, USB-C</b><br><a href="https://www.aliexpress.com/item/1005007268283554.html">Product page</a><br>1 pc. Choose <b>Type-C</b>.<br>Sold out? <a href="https://www.aliexpress.com/item/1005007142914852.html">This one</a> looks the same in the shop’s pictures (€10.82)</td>
+          <td><b>Brain and eyes.</b> A tiny computer with the screen already attached. Buyers’ photos of the Type-C board show the pins already soldered. Ask the seller to confirm it, and ask if the board works with a USB-C to USB-C cable from a MacBook.</td>
+          <td class="num">€10.31</td>
         </tr>
         <tr>
           <td class="pic"><img src="kuvat/buddy_servot.jpg" alt="Illustration of two blue servos"></td>
@@ -95,15 +95,15 @@
           <td class="num">€13.15</td>
         </tr>
         <tr>
-          <td class="pic"><img src="kuvat/buddy_kaapeli.jpg" alt="Illustration of a USB-C to micro-USB cable"></td>
-          <td><b>USB-C to micro-USB data cable</b><br><a href="https://www.verkkokauppa.com/fi/product/908647/Fuj-tech-USB-C-Micro-USB-kaapeli-1m">Product page</a> (Verkkokauppa.com), or from home<br>1 pc</td>
+          <td class="pic"><img src="kuvat/buddy_kaapeli.jpg" alt="Illustration of a USB-C to USB-C cable"></td>
+          <td><b>USB-C to USB-C cable</b><br>From home. It must carry data, not only charge<br>1 pc</td>
           <td><b>Power and code upload</b> from the MacBook to the board.</td>
-          <td class="num">€8.99</td>
+          <td class="num">€0</td>
         </tr>
       </tbody>
     </table>
   </div>
-  <p>The four parts from AliExpress cost <b>€31.58</b> (shop prices on 20 December 2026). EU customs duty and handling fees add about €21–25, so plan for <b>about €53–57</b>, plus €9 for the cable. The checkout shows the real sum.</p>
+  <p>The four parts from AliExpress cost <b>€30.44</b> (shop prices on 20 December 2026). EU customs duty and handling fees add about €21–25, so plan for <b>about €51–55</b>. The checkout shows the real sum.</p>
 
   <h2>2. Parts to 3D print</h2>
   <figure>
@@ -113,15 +113,17 @@
     <table>
       <thead><tr><th>File</th><th>What it is</th><th>Size (mm)</th><th>Colour</th></tr></thead>
       <tbody>
+        <tr><td><a href="buddy/0_koepala.stl">0_koepala.stl</a></td><td>Test piece: the front of the head. Try the board in it first</td><td>90 × 35 × 12</td><td>any</td></tr>
+        <tr><td><a href="buddy/0_koepala_servo.stl">0_koepala_servo.stl</a></td><td>Test piece: the rail for the servo arm. Try the white arm in it first</td><td>44 × 6 × 27</td><td>any</td></tr>
         <tr><td><a href="buddy/1_jalusta.stl">1_jalusta.stl</a></td><td>Base that holds the servo</td><td>70 × 60 × 32</td><td>orange</td></tr>
-        <tr><td><a href="buddy/2_paa.stl">2_paa.stl</a></td><td>Head with a window for the eyes and a place for the touch sensor</td><td>76 × 46 × 40</td><td>white</td></tr>
-        <tr><td><a href="buddy/3_takakansi.stl">3_takakansi.stl</a></td><td>Back cover of the head</td><td>76 × 46 × 5</td><td>white</td></tr>
-        <tr><td><a href="buddy/4_korva_2kpl.stl">4_korva_2kpl.stl</a></td><td>Ear: print <b>2</b> and glue them on the head</td><td>16 × 15 × 6</td><td>orange</td></tr>
+        <tr><td><a href="buddy/2_paa.stl">2_paa.stl</a></td><td>Head with a window for the eyes and a place for the touch sensor</td><td>90 × 46 × 40</td><td>white</td></tr>
+        <tr><td><a href="buddy/3_takakansi.stl">3_takakansi.stl</a></td><td>Back cover with two clips. Its pins press the board in place</td><td>90 × 46 × 33</td><td>white</td></tr>
+        <tr><td><a href="buddy/4_korva_2kpl.stl">4_korva_2kpl.stl</a></td><td>Ear: print <b>2</b>. They click into the head</td><td>16 × 19 × 6</td><td>orange</td></tr>
       </tbody>
     </table>
   </div>
   <p><b>Settings:</b> PLA, 0.2 mm layer height, 15% infill. The files are already oriented for printing and should not need supports. Pick any colours you like.</p>
-  <div class="note"><b>Print only the base at first.</b> The exact size of the board is not known. When it arrives, measure its length, width and screen position with a ruler. The head may have to be changed to fit, so print it only after that.</div>
+  <div class="note"><b>Print only the base at first.</b> When the board arrives, print the two test pieces. Slide the long white servo arm into <b>0_koepala_servo.stl</b>: it should go in by hand without much play. Then take <b>0_koepala.stl</b>. Put the board in it with the screen towards the window. It should drop between the four corners, the screen should be in the middle of the window, and the USB plug should go in. If something does not fit, do not print the head yet: the sizes in the 3D model must be changed. They were worked out from the shop’s pictures.</div>
 
   <h2>3. Wiring</h2>
   <div class="wrap">
@@ -144,17 +146,21 @@
   <ol>
     <li>Order the parts and get the cable.</li>
     <li>Print the base.</li>
-    <li>When the package arrives, measure the board.</li>
+    <li>When the board arrives, check that the pins are firmly attached. Then print the two test pieces and try the board and the servo arm in them.</li>
     <li>Print the head, back cover and ears.</li>
     <li>Upload the code from the MacBook and test the eyes before assembly.</li>
+    <li>Drop the servo into the base from above. Fasten it with the two screws from the servo bag. Its wire goes into the base and comes up through the rear hole.</li>
+    <li>Turn the servo shaft gently by hand to the middle of its range. Push on the long white arm so that it points left and right, and fasten it with the smallest screw from the bag.</li>
+    <li>Push the ears into the two holes on top of the head until they click.</li>
     <li>Put the three female–female wires on the pins of the touch sensor. Turn the head upside down and slide the sensor into its rails from the back, <b>metal plate towards the round hole</b>, pins towards the side without the USB hole.</li>
-    <li>Connect the servo and the touch sensor to the board as shown in the wiring table.</li>
-    <li>Drop the servo into the base from above. Its wire goes into the base and comes up through the rear hole to the head.</li>
-    <li>Press the long white servo horn into the slot under the head, glue or tape it, then screw the head onto the servo from inside the head.</li>
-    <li>Fix the board inside the head with double-sided foam tape, screen behind the window.</li>
-    <li>Close the back cover and glue on the ears.</li>
+    <li>Push the board between the four corners, <b>screen towards the window, USB port towards the USB hole</b>.</li>
+    <li>Connect the servo and the touch sensor to the board as shown in the wiring table. The servo wires go in through the slot at the back of the head.</li>
+    <li>Hold the head in front of the white arm and push it straight back. The arm slides into the rail on the floor of the head.</li>
+    <li>Push the back cover on until both sides click. Its pins hold the board, the touch sensor and the servo arm. To open it, pull from the small notches on the sides.</li>
   </ol>
-  <figure><img src="kuvat/buddy_silitys.jpg" width="1200" height="800" loading="lazy" alt="The head upside down, seen from the back: the blue touch sensor slides into two rails, pins to the left"><figcaption>The head upside down, seen from the back. The touch sensor is halfway in. The back cover keeps it in place, so it needs no glue.</figcaption></figure>
+  <figure><img src="kuvat/buddy_silitys.jpg" width="1200" height="800" loading="lazy" alt="The head upside down, seen from the back: the blue touch sensor slides into two rails, pins to the left"><figcaption>The head upside down, seen from the back. The touch sensor is halfway in. The back cover keeps it in place.</figcaption></figure>
+  <figure><img src="kuvat/buddy_sisalla.jpg" width="1200" height="800" loading="lazy" alt="The open head from the back: the board stands behind the window with its pins pointing at you, and the touch sensor is under the roof"><figcaption>The open head from the back. The white servo arm is in its rail at the bottom. The wires are not shown.</figcaption></figure>
+  <figure><img src="kuvat/buddy_kansi.jpg" width="1200" height="800" loading="lazy" alt="Inside of the back cover: two flexible clips on the sides, four long pins for the board and two short pins for the servo arm"><figcaption>The inside of the back cover. The clips on the sides lock it. The four long pins press the board, and the two short ones lock the servo arm. No tape, no glue and no cable ties.</figcaption></figure>
 
   <h2>5. The program</h2>
   <p><a href="buddy/desk-buddy.zip">Download the program and the print files (zip)</a>. The comments in the code are in Finnish.</p>
