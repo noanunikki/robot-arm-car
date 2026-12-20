@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Buddy Arm: a robot arm with a face</title>
+<style>
+  :root{--bg:#f4f5f7;--card:#fff;--ink:#17191d;--mut:#5b626d;--line:#dfe2e7;--acc:#c2500c;--warn:#fff4e5}
+  @media (prefers-color-scheme:dark){:root{--bg:#121316;--card:#1b1d22;--ink:#eceef1;--mut:#a2a9b4;--line:#2f333b;--acc:#ff9752;--warn:#2e2417}}
+  :root[data-theme="light"]{--bg:#f4f5f7;--card:#fff;--ink:#17191d;--mut:#5b626d;--line:#dfe2e7;--acc:#c2500c;--warn:#fff4e5}
+  :root[data-theme="dark"]{--bg:#121316;--card:#1b1d22;--ink:#eceef1;--mut:#a2a9b4;--line:#2f333b;--acc:#ff9752;--warn:#2e2417}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:920px;margin:0 auto;padding:28px 16px 60px}
+  h1{font-size:1.9rem;line-height:1.2;margin:0 0 4px;text-wrap:balance}
+  h2{font-size:1.25rem;margin:40px 0 12px}
+  h3{font-size:1.05rem;margin:28px 0 10px}
+  p{margin:8px 0}
+  a{color:var(--acc)}
+  .mut{color:var(--mut)}
+  figure{margin:18px 0 0}
+  figure img{width:100%;height:auto;border-radius:12px;display:block}
+  figcaption{font-size:.88rem;color:var(--mut);margin-top:6px}
+  .wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+  table{border-collapse:collapse;width:100%}
+  th,td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--line)}
+  th{font-size:.85rem;color:var(--mut);font-weight:600}
+  tr:last-child td{border-bottom:0}
+  td.pic{width:190px}
+  td.pic img{width:170px;height:auto;border-radius:8px;display:block}
+  td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+  .note{background:var(--warn);border-radius:12px;padding:14px 16px;margin-top:16px}
+  ol{padding-left:22px}
+  li{margin:6px 0}
+  .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;border:1px solid var(--line)}
+  @media (max-width:620px){
+    .parts thead{display:none}
+    .parts tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}
+    .parts tr:last-child{border-bottom:0}
+    .parts td{display:block;border:0;padding:4px 12px;width:auto}
+    .parts td.pic img{width:100%}
+  }
+  .switch{display:flex;gap:8px;margin:0 0 24px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+  .switch a{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:48px;padding:8px 14px;border-radius:9px;text-align:center;text-decoration:none;color:var(--ink);font-weight:600;line-height:1.25}
+  .switch a span{font-size:.82rem;font-weight:400;color:var(--mut)}
+  .switch a:hover{background:var(--bg)}
+  .switch a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+  .switch a[aria-current]{background:#a8430a;color:#fff}
+  .switch a[aria-current] span{color:#fff}
+  main>.switch:last-child{margin:48px 0 0}
+  @media (max-width:620px){.switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px} .switch a{padding:8px 4px;font-size:.95rem} .switch a span{display:none} .switch a:last-child:nth-child(odd){grid-column:1/-1}}
+  @media (max-width:620px){.wrap table{font-size:.9rem} .wrap th,.wrap td{padding:9px 8px}}
+</style>
+</head>
+<body>
+<main>
+  <nav class="switch" aria-label="Choose a robot"><a href="index.html">Robot Arm Car<span>Big, with an arm</span></a><a href="drive-robot.html">Drive Robot<span>Small, drives around</span></a><a href="desk-buddy.html">Desk Buddy<span>Sits on your desk</span></a><a href="voice-arm.html">Voice Arm<span>Obeys your voice</span></a><a href="buddy-arm.html" aria-current="page">Buddy Arm<span>Voice Arm with a face</span></a></nav>
+  <h1>Buddy Arm</h1>
+  <p class="mut">Desk Buddy and Voice Arm in one robot. The base is Buddy’s head. Its eyes move and react, and its arm does what you say in English. Real metal screws hold it together. No soldering, no glue and no tape.</p>
+  <figure><img src="kuvat/ba_valmis.jpg" width="1200" height="900" alt="White robot head with two glowing eyes, a screw nose, a smile and orange ears, with an orange and white robot arm on top, next to a yellow pencil"><figcaption>Buddy Arm next to a 175 mm pencil. This picture is rendered from the 3D model; it is not a photo.</figcaption></figure>
+  <div class="note"><b>Buddy Arm has not been built yet.</b> The parts were checked in a 3D model and a slicer. The program passed its tests in a simulation, but it has not been compiled for or run on a real ESP32. Real servos, the display, the touch nose, wires and speech in a real room have not been tested.</div>
+  <p><a href="buddy-control.html"><b>Open the control page</b></a> and press “Try without an arm”. You can test the voice commands before you buy anything.</p>
+
+  <h2>1. How it works</h2>
+  <ol>
+    <li>Your computer listens through its own microphone. Chrome turns your speech into text.</li>
+    <li>The control page turns the text into a command, for example “open”.</li>
+    <li>The command goes along a USB cable to the ESP32, a small computer inside the base.</li>
+    <li>The ESP32 moves four servos. A servo is a motor that turns to an exact angle.</li>
+    <li>The same ESP32 draws the eyes on a small display.</li>
+  </ol>
+  <h3>What the eyes show</h3>
+  <figure><img src="kuvat/ba_ilmeet.jpg" width="1200" height="560" loading="lazy" alt="Six faces: awake, happy, listening, asleep, puzzled and stopped"><figcaption>These pictures come from the robot’s own program.</figcaption></figure>
+  <ul>
+    <li><b>Awake:</b> Buddy blinks and looks around. When the arm moves, the eyes follow it.</li>
+    <li><b>Happy:</b> touch the nose, or say “Robot, thank you”. The nose is a metal screw that feels your finger.</li>
+    <li><b>Listening:</b> Buddy hears you talk. <b>Puzzled:</b> Buddy did not understand.</li>
+    <li><b>Asleep:</b> nothing has happened for 45 seconds, or you said “Robot, good night”. Talk or touch the nose to wake Buddy up.</li>
+    <li><b>Stopped:</b> you said “stop” or pressed STOP.</li>
+  </ul>
+  <p>The arm needs no microphone of its own. You need a computer with Chrome and an internet connection. Phones and Safari do not work with the arm. Chrome usually sends the sound to Google to turn it into text. Speak clearly, in English. We have not tested it with real speech yet.</p>
+
+  <figure><img src="kuvat/ba_kasvot.jpg" width="1200" height="800" loading="lazy" alt="Buddy’s head without the arm: eyes, screw nose, smile and two ears"><figcaption>The head without the arm. The nose screw is also a touch button.</figcaption></figure>
+
+  <h2>2. Size and strength</h2>
+  <div class="wrap"><table><thead><tr><th>What</th><th>Value</th></tr></thead><tbody><tr><td>Base</td><td>17 cm wide, 7 cm high, 10 cm with the ears</td></tr><tr><td>Reach</td><td>Picks things up 11–14 cm from the centre of the base, in front and at the sides</td></tr><tr><td>Turn</td><td>85° left and 85° right</td></tr><tr><td>Load, calculated</td><td>Up to about 100 g. Start with light things, such as a sponge</td></tr><tr><td>Weight, estimated</td><td>about 0.7 kg</td></tr></tbody></table></div>
+  <p>The base is hollow at the sides. If the arm rocks, put a closed bag of sand or small stones there, away from the wires.</p>
+
+  <h2>3. Parts to buy</h2>
+  <p>Buddy Arm costs about <b>€145–160</b> without plastic. That is the Voice Arm plus a display and its wires. Prices were checked on 20 December 2026. The Robot Arm Car and the Voice Arm use the same four servos, horns and ESP32, so you can move them from one robot to the other. The display board of the Desk Buddy does not fit here: buy the one below.</p>
+  <h3>From AliExpress, about €63–70</h3>
+  <div class="wrap parts"><table><thead><tr><th>Picture</th><th>Part</th><th>What it does</th><th>Price</th></tr></thead><tbody><tr><td class="pic"><img src="kuvat/esp32.jpg" width="800" height="600" loading="lazy" alt="3D picture of the ESP32 board"></td><td><b>ESP32 board, 38 pins</b><br><a href="https://www.aliexpress.com/item/1005006140555903.html">Product page</a><br>1 pc. Choose <b>ESP CP2102 MICRO 38P</b></td><td>The brain of the arm.</td><td class="num">€3.75</td></tr><tr><td class="pic"><img src="kuvat/mg996r.jpg" width="800" height="600" loading="lazy" alt="3D picture of three MG996R servos"></td><td><b>MG996R servo, 180°</b><br><a href="https://www.aliexpress.com/wholesale?SearchText=MG996R+servo+180">Search</a><br>3 pcs. <b>Not</b> the 360° version</td><td>Turn and lift the arm.</td><td class="num">€17–18</td></tr><tr><td class="pic"><img src="kuvat/mg92b.jpg" width="800" height="600" loading="lazy" alt="3D picture of the MG92B servo"></td><td><b>MG92B servo, 180°</b><br><a href="https://www.aliexpress.com/wholesale?SearchText=MG92B+servo">Search</a><br>1 pc. <b>Not</b> the 360° version</td><td>Opens and closes the fingers.</td><td class="num">€8–11</td></tr><tr><td class="pic"><img src="kuvat/horns.jpg" width="800" height="600" loading="lazy" alt="3D picture of three round metal horns"></td><td><b>Round metal servo horns, 25T</b><br><a href="https://www.aliexpress.com/wholesale?SearchText=25T+metal+servo+horn+round+disc+M3">Search</a><br>3 pcs, 20 mm wide, with M3 holes. Often sold as 5 pcs</td><td>Join the big servos to the arm.</td><td class="num">€3–4</td></tr><tr><td class="pic"><img src="kuvat/ext.jpg" width="800" height="600" loading="lazy" alt="3D picture of servo extension cables"></td><td><b>Servo extension cable, 30 cm</b><br><a href="https://www.aliexpress.com/wholesale?SearchText=servo+extension+cable+30cm+JR">Search</a><br>1 pc is enough. Male to female</td><td>Makes the gripper wire long enough.</td><td class="num">€3</td></tr></tbody></table></div>
+  <p>The EU customs duty and handling fee adds about €5.50 for each different product, about <b>€28</b> here. It is included in the sum above. The checkout shows the real price.</p>
+  <h3>From <a href="https://www.spelektroniikka.fi/">SP-Elektroniikka</a> in Finland, about €62–66 with postage</h3>
+  <div class="wrap parts"><table><thead><tr><th>Picture</th><th>Part</th><th>What it does</th><th>Price</th></tr></thead><tbody><tr><td class="pic mut">No picture</td><td><b>Power adapter, 5 V 4 A</b><br>Code <b>50778</b>, 1 pc. Never use a higher voltage</td><td>Feeds the servos from the wall socket.</td><td class="num">€24.00</td></tr><tr><td class="pic mut">No picture</td><td><b><a href="https://www.spelektroniikka.fi/p2535-096-i2c-oled-naytto-128x64-valkoinen-ssd1306-ohjain-fi.html">0.96″ OLED display, white, 4 pins, SSD1306</a></b><br>Code <b>MEF-018</b>, 1 pc. Its pins are already soldered in the shop’s picture</td><td>Buddy’s eyes.</td><td class="num">€9.00</td></tr><tr><td class="pic mut">No picture</td><td><b><a href="https://www.spelektroniikka.fi/p27735-hyppylanka-naaras-naaras-20cm-40kpl-fi.html">Jumper wires, female to female, 20 cm</a></b><br>Code <b>114888</b>, 1 pack of 40. You need 4</td><td>Join the display to the ESP32.</td><td class="num">€6.00</td></tr><tr><td class="pic"><img src="kuvat/arm_dc.jpg" width="800" height="600" loading="lazy" alt="3D picture of a black power socket with a green screw connector"></td><td><b>Power socket with screws</b><br>Code <b>108842</b>, 1 pc</td><td>The plug of the power adapter goes in here.</td><td class="num">€0.80</td></tr><tr><td class="pic"><img src="kuvat/arm_vipu.jpg" width="800" height="600" loading="lazy" alt="3D picture of three white connectors with orange levers"></td><td><b>Lever connectors for 5 wires</b><br>Code <b>SPK21102</b>, 3 pcs</td><td>Join many wires together without solder.</td><td class="num">€4.20</td></tr><tr><td class="pic"><img src="kuvat/wires.jpg" width="800" height="600" loading="lazy" alt="3D picture of jumper wires"></td><td><b>Jumper wires</b><br>Code <b>SHP29328</b> (male to male, 10 pcs) and code <b>SHP29326</b> (male to female, 10 pcs)</td><td>Join the servos, the connectors and the ESP32.</td><td class="num">€4.00</td></tr></tbody></table></div>
+  <div style="height:12px"></div>
+  <div class="wrap"><table><thead><tr><th>Small things</th><th>Product code</th><th>Price</th></tr></thead><tbody><tr><td>Red and black wire, 0.34 mm², 5 m of each</td><td>0.34pumu-5m5m</td><td class=num>€4.00</td></tr><tr><td>Cable ties, 2.5 × 100 mm, 200 pcs</td><td>202689</td><td class=num>€3.00</td></tr><tr><td>M3 × 8 mm screws for the metal horns, 2 packs of 10. You need 12</td><td>933-M3008-HEX</td><td class=num>€2.00</td></tr><tr><td>Postage, estimated</td><td>The checkout shows the real sum</td><td class=num>€5–9</td></tr></tbody></table></div>
+  <h3>Screws from K-Rauta or another hardware store, about €16</h3>
+  <div class="wrap"><table><thead><tr><th>What</th><th>You need</th><th>Buy</th><th>Price</th></tr></thead><tbody><tr><td><a href="https://www.k-rauta.fi/tuote/koloruuvi-suki-iso7380-zn-m4x16mm/4032526892476">M4 × 12 mm, round head with a hex hole (ISO 7380)</a><br>The link opens the 16 mm screw. Choose the 12 mm one in the shop</td><td>15</td><td>16 pcs</td><td class=num>€3.20</td></tr><tr><td><a href="https://www.k-rauta.fi/tuote/koloruuvi-suki-iso7380-zn-m4x16mm/4032526892476">M4 × 16 mm, round head with a hex hole (ISO 7380)</a></td><td>18</td><td>20 pcs</td><td class=num>€4.00</td></tr><tr><td><a href="https://www.k-rauta.fi/tuote/kuusioruuvi-prof-din933-tayskierre-m4x30-88-sahkosinkitty-100kpl/6438313619741">M4 × 30 mm, hex head, full thread (DIN 933)</a></td><td>5</td><td>1 pack of 100</td><td>about €5</td></tr><tr><td><a href="https://www.k-rauta.fi/tuote/lukkomutteri-nyloc-prof-din985-m4-i8i-sahkosinkitty-200kpl/6438313620501">M4 lock nuts with a plastic ring (DIN 985)</a></td><td>22</td><td>1 pack of 200</td><td class=num>€3.95</td></tr></tbody></table></div>
+  <p>A store that sells single screws is cheaper, because you need only 5 long ones and 22 nuts. Buy <b>lock nuts</b>, not normal nuts: normal nuts come loose when the joints move.</p>
+  <h3>From a local shop</h3>
+  <ul>
+    <li><b>USB-C to micro-USB cable that carries data</b>, about €3–5. Many cheap cables only charge. Do not buy a “USB 3.0 micro B” cable: its plug is wider and does not fit.</li>
+    <li><b>Tools:</b> a 2.5 mm hex key (it fits the M4 and the M3 screws), a 7 mm spanner or pliers, a small screwdriver and scissors.</li>
+  </ul>
+
+  <h2>4. Parts to 3D print</h2>
+  <figure><img src="kuvat/ba_tulosteet.jpg" width="1200" height="900" loading="lazy" alt="All printed parts on a table: white head, orange lid, two round ears, turntable, arm parts and covers"><figcaption>All printed parts, with the soft fingers. The small orange frame is the test piece for the display.</figcaption></figure>
+  <p><a href="buddyarm/buddy-arm.zip"><b>Download all print files and the program (zip)</b></a></p>
+  <div class="wrap"><table><thead><tr><th>Files</th><th>What they are</th><th>How to print</th><th>Time and plastic</th></tr></thead><tbody><tr><td>54_face_test</td><td>Test piece for the display. <b>Print this first</b></td><td>PLA, 3 walls</td><td>15 min, 4 g</td></tr><tr><td>50_base</td><td>Head, which is also the base</td><td>White PLA, 3 walls</td><td>5 h 45 min, 187 g</td></tr><tr><td>51_lid</td><td>Lid</td><td>PLA, 3 walls</td><td>1 h 20 min, 51 g</td></tr><tr><td>53_ear</td><td>Ear. <b>Print twice</b></td><td>PLA, 3 walls</td><td>25 min, 5 g for both</td></tr><tr><td>3–9, 21, 23, 24, 26</td><td>Arm and gripper. <b>Print 24 twice</b></td><td>PETG, 5 walls</td><td>4 h 40 min, 117 g</td></tr><tr><td>15, 16, 19, 20</td><td>Covers. <b>Print 19 twice</b></td><td>PLA, 3 walls</td><td>1 h 30 min, 40 g</td></tr><tr><td>30, 31, 32</td><td>Tweezers, scoop and hook. <b>Print 30 and 31 twice</b></td><td>PETG, 4 walls</td><td>2 h, 54 g</td></tr><tr><td>27, 28, 29</td><td>Soft, wide and round fingers. <b>Print each twice</b></td><td>TPU, 27: 2 walls and 10% infill, 28 and 29: 4 walls</td><td>2 h 20 min, 61 g or less</td></tr></tbody></table></div>
+  <p>Use 0.2 mm layers and 20% infill if the table says nothing else. The files are already the right way up. The times were calculated for a Bambu Lab A1 and PLA, so PETG and TPU take longer. You can start with the tweezers and buy TPU later.</p>
+  <div class="note"><b>Print 54_face_test, the shoulder (4) and the upper arm (5) first.</b> Slide the display into the test piece from above. The shop does not tell the exact size of the display. The slot is made for a board that is 27.3 mm wide and 27.8 mm high, and it has 0.7 mm of extra width. If the board does not fit, do not print the head yet. Try a big servo and its M4 × 12 screws in the shoulder, and a metal horn in the upper arm. These parts have not been test-printed. Print the big head only when everything fits. Parts <b>4_shoulder_screws</b>, <b>16_forearm_cover_screws</b> and <b>50_base</b> are made for real screws. All arm parts are the same as in the Voice Arm.</div>
+
+  <h2>5. The tips</h2>
+  <p>A tip slides onto the fingers. One M4 × 30 screw and a lock nut hold each finger tip. The control page works the same way with every tip. The <a href="index.html">Robot Arm Car page</a> shows what each tip is good for.</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 14px">
+  <figure><img src="kuvat/ote_soft.jpg" width="800" height="600" loading="lazy" alt="Soft fingers holding a thing"><figcaption>Soft fingers</figcaption></figure><figure><img src="kuvat/ote_wide.jpg" width="800" height="600" loading="lazy" alt="Wide jaws holding a thing"><figcaption>Wide jaws</figcaption></figure><figure><img src="kuvat/ote_round.jpg" width="800" height="600" loading="lazy" alt="Round jaws holding a thing"><figcaption>Round jaws</figcaption></figure><figure><img src="kuvat/ote_fine.jpg" width="800" height="600" loading="lazy" alt="Tweezers holding a small thing"><figcaption>Tweezers</figcaption></figure><figure><img src="kuvat/ote_scoop.jpg" width="800" height="600" loading="lazy" alt="Scoop holding small things"><figcaption>Scoop</figcaption></figure><figure><img src="kuvat/ote_hook.jpg" width="800" height="600" loading="lazy" alt="Hook carrying a thing"><figcaption>Hook</figcaption></figure>
+  </div>
+
+  <h2>6. Wiring</h2>
+  <p>Keep the power adapter and the USB cable unplugged while you connect wires.</p>
+  <figure><img src="kuvat/ba_sisalla.jpg" width="1200" height="900" loading="lazy" alt="The open head from above and behind: display in its slot at the front, three lever connectors, ESP32 board and power socket at the back"><figcaption>The open head, seen from behind. The display is in its slot at the front. The connectors from left to right are 5 V, GND 2 and GND 1. The black box with the green end is the power socket, and the dark board is the ESP32, upside down. Follow the names printed on your boards, not the wire colours in the picture.</figcaption></figure>
+  <div style="height:12px"></div>
+  <div class="wrap"><table><thead><tr><th>Servo</th><th>Brown wire</th><th>Red wire</th><th>Orange wire</th></tr></thead><tbody><tr><td>Turn, under the lid (MG996R)</td><td>GND 2</td><td>5 V</td><td>ESP32 pin 25</td></tr><tr><td>Shoulder, moves the upper arm (MG996R)</td><td>GND 2</td><td>5 V</td><td>ESP32 pin 26</td></tr><tr><td>Elbow, moves the crank (MG996R)</td><td>GND 2</td><td>5 V</td><td>ESP32 pin 27</td></tr><tr><td>Gripper (MG92B)</td><td>GND 1</td><td>5 V</td><td>ESP32 pin 33</td></tr></tbody></table></div>
+  <ul>
+    <li><b>Servo to connector:</b> use a male to male jumper wire. One end goes into the servo plug, the other into the lever connector.</li>
+    <li><b>Servo to ESP32:</b> use a male to female jumper wire for the orange wire.</li>
+    <li><b>Power:</b> join + of the power socket to the <b>5 V</b> connector with the red wire, and − to <b>GND 2</b> with the black wire. Remove about 10 mm of the plastic from the wire ends.</li>
+    <li><b>Join GND 1 and GND 2</b> with one short black wire.</li>
+    <li><b>ESP32:</b> join one pin marked <b>GND</b> to <b>GND 1</b>. Leave its 5V pin empty. It gets its own power from the USB cable.</li>
+  </ul>
+  <h3>The display and the nose</h3>
+  <div class="wrap"><table><thead><tr><th>Pin on the display</th><th>Goes to</th></tr></thead><tbody><tr><td>GND</td><td>ESP32 pin GND (a free one)</td></tr><tr><td>VDD or VCC</td><td>ESP32 pin <b>3V3</b>. Never 5V</td></tr><tr><td>SCK or SCL</td><td>ESP32 pin 22</td></tr><tr><td>SDA</td><td>ESP32 pin 21</td></tr></tbody></table></div>
+  <figure><img src="kuvat/ba_naytto.jpg" width="1200" height="800" loading="lazy" alt="Inside of the head: the blue display board in its slot, and the nose screw with its nut below it"><figcaption>The display slides into the slot from above. Below it are the nose screw and its nut.</figcaption></figure>
+  <ul>
+    <li>Use four female to female jumper wires. No soldering.</li>
+    <li><b>Read the names on your own display.</b> On some displays GND and VDD are the other way round, and a wrong order can break it.</li>
+    <li><b>Nose:</b> take one male to female jumper wire and cut off the male end. Remove 2 cm of the plastic and wind the bare wire around the nose screw, inside the head, under its nut. The female end goes to <b>ESP32 pin 4</b>.</li>
+  </ul>
+  <div class="note"><b>Never join the 5 V connector to a GND connector, to the display or to the ESP32.</b> Pull gently on every wire before you turn the power on. If something smells, smokes or gets hot, pull out the power plug at once.</div>
+
+  <h2>7. The program</h2>
+  <ol>
+    <li>Open <b>ohjelma/buddykasi/buddykasi.ino</b> from the zip in Arduino IDE. The comments in the code are in Finnish.</li>
+    <li>Install the board package <b>esp32 by Espressif Systems 3.3.12</b> (about 1.8 GB). You need no extra libraries, not even for the display.</li>
+    <li>Choose the board <b>ESP32 Dev Module</b> and its port, and press Upload. If no port appears, try another USB cable first.</li>
+    <li>Close Arduino IDE. Open the <a href="buddy-control.html">control page</a> in Chrome and press <b>Connect the arm by USB</b>.</li>
+  </ol>
+
+  <h2>8. Build it</h2>
+  <ol>
+    <li><b>Set the servos first.</b> Wire all four servos on the table with no arm parts on them. Connect the display too. The eyes should open as soon as the ESP32 gets power from the USB cable. Connect the control page, plug in the power adapter and press <b>Start the servos</b>. Each servo turns to its rest position.</li>
+    <li>Press <b>Servos off</b> and unplug the power. Do not turn the servo shafts by hand after this. Write a name on each servo and unplug the jumper wires.</li>
+    <li>Slide the display down into the slot behind the face, with its glass forward and its pins at the top. Push an M4 × 12 screw through the nose hole from the outside, and fasten the nose wire inside with a lock nut.</li>
+    <li>Tie the ESP32, the power socket and the three lever connectors to the floor of the head with cable ties. The USB socket and the power socket point out through the back.</li>
+    <li>Fasten the turn servo to the lid with four M4 × 12 screws and lock nuts. Put four M4 × 16 screws up through the turntable from below, for the shoulder. Then fasten a metal horn under the turntable with four M3 screws, from above. Push the horn onto the servo so that the front of the turntable points away from the flat back, and lock it with the small screw from the servo bag.</li>
+    <li>Put the shoulder onto the four screws of the turntable and add lock nuts. Fasten the two big servos to the shoulder with eight M4 × 12 screws. They have no nuts: the screws cut their own thread in the plastic. Turn them slowly and stop when they are tight. Four of them also hold the covers, so leave those four out until the end.</li>
+    <li>Fasten the upper arm and the crank to their metal horns with four M3 screws each. Push them on in the rest position: <b>the upper arm almost straight up</b>, leaning a little forward, and <b>the crank pointing back</b> and a little up. Use the nearest tooth.</li>
+    <li>Pull the gripper wire and its extension through the forearm, the upper arm and the turntable. Then add the forearm, the triangle, the gripper and the thin rods with screws and lock nuts. <b>In every joint, tighten the nut and then open it a quarter turn</b>, so that the joint moves freely but does not wobble. At the top of the triangle, the screw that also goes through the first level rod must have its <b>head on the inside</b> and its nut on the outside. Otherwise it hits another screw.</li>
+    <li>Put the fingers on so that they are half open, and slide the tips on.</li>
+    <li>Connect the wires again as in section 6. Put the lid on. It also keeps the display in place. Put the ears on the two back corners with their round sides forward. Fasten the lid with eight M4 × 16 screws; the two back corner screws also hold the ears. They cut their own thread in the posts. Put the covers on last.</li>
+  </ol>
+  <figure><img src="kuvat/arm_ruuvit.jpg" width="1200" height="800" loading="lazy" alt="Six metal screws in a row, three of them with a lock nut"><figcaption>The screws lying in a row. The two M4 screws without a nut go straight into the plastic. The small one is the M3 screw for the horns.</figcaption></figure>
+  <div style="height:12px"></div>
+  <div class="wrap"><table><thead><tr><th>Screw</th><th>Pieces</th><th>Where</th><th>Lock nut</th></tr></thead><tbody><tr><td>M4 × 30</td><td>5</td><td>Elbow, wrist, free finger and the two tips</td><td>Yes, 5</td></tr><tr><td>M4 × 16</td><td>10</td><td>Rods (6), turntable to shoulder (4)</td><td>Yes, 10</td></tr><tr><td>M4 × 16</td><td>8</td><td>Lid to head. Two of them also hold the ears</td><td>No</td></tr><tr><td>M4 × 12</td><td>7</td><td>Turn servo to lid (4), gripper cover (2), nose (1)</td><td>Yes, 7</td></tr><tr><td>M4 × 12</td><td>8</td><td>Shoulder and elbow servos, shoulder covers</td><td>No</td></tr><tr><td>M3 × 8</td><td>12</td><td>Metal horns, four each</td><td>No</td></tr></tbody></table></div>
+
+  <h2>9. First start</h2>
+  <ol>
+    <li>Take everything away from around the arm. Hold the arm near its rest pose.</li>
+    <li>Plug in the USB cable, then the power adapter. Do not touch the nose during the first second: Buddy learns then what “no finger” feels like. Connect the control page and press <b>Start the servos</b>.</li>
+    <li>Choose the speed <b>Slow</b>. Try <b>Up</b>, <b>Down</b>, <b>Left</b>, <b>Right</b>, <b>Open</b> and <b>Close</b> with the buttons, one at a time.</li>
+    <li>If a joint moves the wrong way, press <b>STOP</b> and turn the servos off. Tick <b>Reverse</b> under “Fine-tune the servos”, and take that horn off and set it again as in section 8.</li>
+    <li>If a joint is only a little off, adjust it with − and +, and save.</li>
+    <li>Press <b>Start listening</b> and say “Robot, open”.</li>
+  </ol>
+
+  <h2>10. What you can say</h2>
+  <p>Say <b>“robot”</b> first, so that the arm does not react to normal talk. “Stop” always works without it. The arm understands only English.</p>
+  <div class="wrap"><table><thead><tr><th>Say</th><th>What happens</th></tr></thead><tbody><tr><td>stop</td><td>The arm stops and holds its place</td></tr><tr><td>open / close</td><td>The gripper opens or closes</td></tr><tr><td>left / right</td><td>Turns 30°. “Left 45 degrees” turns 45°</td></tr><tr><td>up / down</td><td>Moves 2.5 cm. “Up 3 centimeters” moves 3 cm</td></tr><tr><td>forward / back</td><td>Moves 2.5 cm out or in</td></tr><tr><td>a little / a lot</td><td>Makes a move smaller or bigger: “up a little”</td></tr><tr><td>pick up</td><td>Opens, goes down, closes and lifts</td></tr><tr><td>put it down</td><td>Goes down, opens and lifts</td></tr><tr><td>wave</td><td>Waves</td></tr><tr><td>go home</td><td>Goes to the rest pose</td></tr><tr><td>thank you / good job</td><td>Buddy is happy</td></tr><tr><td>good night / wake up</td><td>Buddy falls asleep or wakes up. The arm does not move</td></tr><tr><td>save spot 1</td><td>Remembers this place. There are three spots</td></tr><tr><td>go to spot 1</td><td>Goes back to that place</td></tr></tbody></table></div>
+  <p>The arm has no camera, and Buddy’s eyes are only pictures. It does not see things or know where they are. Put the thing under the gripper, or move the gripper above it, before you say “pick up”.</p>
+  <div class="note"><b>Touch the nose only when the arm is still.</b> The gripper works right in front of the face. <b>Voice stop is not a safety switch.</b> It can take a second or more, or fail. Keep the power plug within reach and your fingers away from the joints. When the power goes off, the arm falls.</div>
+
+  <nav class="switch" aria-label="Choose a robot, bottom"><a href="index.html">Robot Arm Car<span>Big, with an arm</span></a><a href="drive-robot.html">Drive Robot<span>Small, drives around</span></a><a href="desk-buddy.html">Desk Buddy<span>Sits on your desk</span></a><a href="voice-arm.html">Voice Arm<span>Obeys your voice</span></a><a href="buddy-arm.html" aria-current="page">Buddy Arm<span>Voice Arm with a face</span></a></nav>
+</main>
+</body>
+</html>

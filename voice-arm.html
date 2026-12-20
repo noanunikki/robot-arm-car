@@ -48,13 +48,13 @@
   .switch a[aria-current]{background:#a8430a;color:#fff}
   .switch a[aria-current] span{color:#fff}
   main>.switch:last-child{margin:48px 0 0}
-  @media (max-width:620px){.switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px} .switch a{padding:8px 4px;font-size:.95rem} .switch a span{display:none}}
+  @media (max-width:620px){.switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px} .switch a{padding:8px 4px;font-size:.95rem} .switch a span{display:none} .switch a:last-child:nth-child(odd){grid-column:1/-1}}
   @media (max-width:620px){.wrap table{font-size:.9rem} .wrap th,.wrap td{padding:9px 8px}}
 </style>
 </head>
 <body>
 <main>
-  <nav class="switch" aria-label="Choose a robot"><a href="index.html">Robot Arm Car<span>Big, with an arm</span></a><a href="drive-robot.html">Drive Robot<span>Small, drives around</span></a><a href="desk-buddy.html">Desk Buddy<span>Sits on your desk</span></a><a href="voice-arm.html" aria-current="page">Voice Arm<span>Obeys your voice</span></a></nav>
+  <nav class="switch" aria-label="Choose a robot"><a href="index.html">Robot Arm Car<span>Big, with an arm</span></a><a href="drive-robot.html">Drive Robot<span>Small, drives around</span></a><a href="desk-buddy.html">Desk Buddy<span>Sits on your desk</span></a><a href="voice-arm.html" aria-current="page">Voice Arm<span>Obeys your voice</span></a><a href="buddy-arm.html">Buddy Arm<span>Voice Arm with a face</span></a></nav>
   <h1>Voice Arm</h1>
   <p class="mut">A robot arm for your desk. You talk to it in English. It has the same arm and the same six changeable tips as the Robot Arm Car, but a round base instead of wheels. Real metal screws hold it together. No soldering and no tape.</p>
   <figure><img src="kuvat/arm_valmis.jpg" width="1200" height="900" alt="Orange and white robot arm on a round orange base, with two black fingers, next to a yellow pencil"><figcaption>The arm next to a 175 mm pencil. This picture is rendered from the 3D model; it is not a photo.</figcaption></figure>
@@ -159,7 +159,7 @@
   <p>The arm has no camera. It does not see things or know where they are. Put the thing under the gripper, or move the gripper above it, before you say “pick up”.</p>
   <div class="note"><b>Voice stop is not a safety switch.</b> It can take a second or more, or fail. Keep the power plug within reach and your fingers away from the joints. When the power goes off, the arm falls.</div>
 
-  <nav class="switch" aria-label="Choose a robot, bottom"><a href="index.html">Robot Arm Car<span>Big, with an arm</span></a><a href="drive-robot.html">Drive Robot<span>Small, drives around</span></a><a href="desk-buddy.html">Desk Buddy<span>Sits on your desk</span></a><a href="voice-arm.html" aria-current="page">Voice Arm<span>Obeys your voice</span></a></nav>
+  <nav class="switch" aria-label="Choose a robot, bottom"><a href="index.html">Robot Arm Car<span>Big, with an arm</span></a><a href="drive-robot.html">Drive Robot<span>Small, drives around</span></a><a href="desk-buddy.html">Desk Buddy<span>Sits on your desk</span></a><a href="voice-arm.html" aria-current="page">Voice Arm<span>Obeys your voice</span></a><a href="buddy-arm.html">Buddy Arm<span>Voice Arm with a face</span></a></nav>
 </main>
 </body>
 </html>

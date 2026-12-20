@@ -48,7 +48,7 @@
   .switch a[aria-current]{background:#a8430a;color:#fff}
   .switch a[aria-current] span{color:#fff}
   main>.switch:last-child{margin:48px 0 0}
-  @media (max-width:620px){.switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px} .switch a{padding:8px 4px;font-size:.95rem} .switch a span{display:none}}
+  @media (max-width:620px){.switch{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px} .switch a{padding:8px 4px;font-size:.95rem} .switch a span{display:none} .switch a:last-child:nth-child(odd){grid-column:1/-1}}
   @media (max-width:620px){.wrap table{font-size:.9rem} .wrap th,.wrap td{padding:9px 8px}}
 </style>
 <style>
@@ -245,13 +245,13 @@ function draw() {
   $('pic').replaceChildren(...P.map(([q, c, w]) => { const e = document.createElementNS(NS, 'path'); e.setAttribute('d', q); e.style.stroke = c; e.setAttribute('stroke-width', w); return e; }));
   $('pos').textContent = `Turned ${Math.abs(Math.round(S.yaw))}°${Math.abs(S.yaw) < .5 ? '' : S.yaw > 0 ? ' left' : ' right'}, gripper ${Math.round(S.grip)}% open. Servos ${on ? 'on' : 'off'}.`;
   const ready = !!link && on && !busy; mb.forEach(([b, c]) => { b.disabled = !ready || (c.cmd === 'spot' && !spots[c.n]); });
-  $('on').disabled = !link || on || busy; $('off').disabled = !link || !on; $('save').disabled = !link || busy; $('connect').disabled = $('demo').disabled = !!link;
+  $('on').disabled = !link || on || busy; $('off').disabled = !link || !on; $('save').disabled = !link || busy; $('speed').disabled = busy; $('connect').disabled = $('demo').disabled = !!link;
   ci.forEach((q, i) => { q.v.textContent = cal[i]; q.x.checked = cal[i + 4] !== q.std; q.x.disabled = !link || on || busy; q.m.disabled = q.p.disabled = !ready; });
 }
 $('connect').onclick = usb; $('demo').onclick = pretend; $('stop').onclick = stop; $('mic').onclick = listen; $('save').onclick = () => simple('SAVE', 'Saved in the arm.');
 $('on').onclick = () => simple('ON', 'Servos on. The arm is ready.');
 $('off').onclick = async () => { if (busy) await stop(); simple('OFF', 'Servos off.'); };
-$('speed').onchange = () => { if (link) link.send('V ' + $('speed').value); };
+$('speed').onchange = () => { if (link) simple('V ' + $('speed').value, 'Speed changed.'); };
 addEventListener('keydown', e => { if (e.key === 'Escape' && link) stop(); });
 draw();
 </script>
