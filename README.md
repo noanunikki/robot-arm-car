@@ -7,3 +7,7 @@ The pictures are rendered from a 3D model. The robot has not been built or teste
 ## Drive Robot
 
 A smaller two-wheeled robot to build first: open `drive-robot.html`. The program and the print files are in `drive/`. Not built or tested on real hardware yet.
+
+## Desk Buddy
+
+A small robot with eyes that sits on a desk: open `desk-buddy.html`. The program and the print files are in `buddy/`. Not built or tested on real hardware yet.
