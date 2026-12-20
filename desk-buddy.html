@@ -56,14 +56,14 @@
 <main>
   <nav class="switch" aria-label="Choose a robot"><a href="index.html">Robot Arm Car<span>Big, with an arm</span></a><a href="drive-robot.html">Drive Robot<span>Small, drives around</span></a><a href="desk-buddy.html" aria-current="page">Desk Buddy<span>Sits on your desk</span></a><a href="voice-arm.html">Voice Arm<span>Obeys your voice</span></a><a href="buddy-arm.html">Buddy Arm<span>Voice Arm with a face</span></a></nav>
   <h1>Desk Buddy</h1>
-  <p class="mut">A small robot with eyes that blink, look around and react when you pet the metal plate on its head. It is about 11 cm high. The head is designed to turn, but the program does not move it yet. No soldering needed.</p>
+  <p class="mut">A small robot with eyes that blink, look around and react when you pet the metal plate on its head. The head turns to look around. It is about 11 cm high. No soldering needed.</p>
 
   <figure>
     <img src="kuvat/buddy_valmis.jpg" width="1200" height="900" alt="Finished robot: white head, blue eyes, orange ears and orange base">
     <figcaption>The finished robot. This picture is rendered from the 3D model; it is not a photo.</figcaption>
   </figure>
 
-  <div class="note"><b>This robot has not been built yet.</b> The parts and the program have not been tested on a real board.</div>
+  <div class="note"><b>This robot has not been built yet.</b> The program compiles for the ESP32, but the parts and the program have not been tested on a real board.</div>
 
   <h2>1. Parts to buy</h2>
   <div class="wrap">
@@ -79,7 +79,7 @@
         <tr>
           <td class="pic"><img src="kuvat/buddy_servot.jpg" alt="Illustration of two blue servos"></td>
           <td><b>SG90 servo, 180 Degree</b><br><a href="https://www.aliexpress.com/item/1005008806565066.html">Product page</a><br>pack of 2. Choose <b>2PCS 180 Degree</b></td>
-          <td><b>Will turn the head.</b> You need one; the other is a spare.</td>
+          <td><b>Turns the head.</b> You need one; the other is a spare.</td>
           <td class="num">€5.50</td>
         </tr>
         <tr>
@@ -148,9 +148,9 @@
     <li>Print the base.</li>
     <li>When the board arrives, check that the pins are firmly attached. Then print the two test pieces and try the board and the servo arm in them.</li>
     <li>Print the head, back cover and ears.</li>
-    <li>Upload the code from the MacBook and test the eyes before assembly.</li>
+    <li>Upload the code from the MacBook and test the eyes before assembly. Section 5 shows how.</li>
     <li>Drop the servo into the base from above. Fasten it with the two screws from the servo bag. Its wire goes into the base and comes up through the rear hole.</li>
-    <li>Turn the servo shaft gently by hand to the middle of its range. Push on the long white arm so that it points left and right, and fasten it with the smallest screw from the bag.</li>
+    <li>Connect the servo to the board as shown in the wiring table and plug in the USB cable. The servo turns to the middle and waits there for 10 seconds. <b>Unplug the USB cable during that time.</b> Push on the long white arm so that it points left and right, and fasten it with the smallest screw from the bag.</li>
     <li>Push the ears into the two holes on top of the head until they click.</li>
     <li>Put the three female–female wires on the pins of the touch sensor. Turn the head upside down and slide the sensor into its rails from the back, <b>metal plate towards the round hole</b>, pins towards the side without the USB hole.</li>
     <li>Push the board between the four corners, <b>screen towards the window, USB port towards the USB hole</b>.</li>
@@ -170,7 +170,8 @@
     <li>Choose the board <b>ESP32 Dev Module</b> and upload.</li>
     <li>Do not touch the metal plate for a second when the robot starts. The sensor measures the normal level first.</li>
   </ol>
-  <p>The eyes should blink and look around. Pet the metal plate and the robot looks happy. After 45 seconds without a touch it gets sleepy. The program does not move the servo yet.</p>
+  <p>The eyes should blink and look around. After 10 seconds the head starts to turn too, at most 30 degrees to each side. Pet the metal plate: the robot looks happy and shakes its head four times. After 45 seconds without a touch it gets sleepy and the head goes back to the middle.</p>
+  <p>If the head is a little crooked, change <b>HEAD_TRIM</b>. If it turns the opposite way from the eyes, change <b>HEAD_DIR</b> to -1. Both are near the top of the code.</p>
 
   <nav class="switch" aria-label="Choose a robot, bottom"><a href="index.html">Robot Arm Car<span>Big, with an arm</span></a><a href="drive-robot.html">Drive Robot<span>Small, drives around</span></a><a href="desk-buddy.html" aria-current="page">Desk Buddy<span>Sits on your desk</span></a><a href="voice-arm.html">Voice Arm<span>Obeys your voice</span></a><a href="buddy-arm.html">Buddy Arm<span>Voice Arm with a face</span></a></nav>
 </main>
