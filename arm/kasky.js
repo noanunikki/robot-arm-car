@@ -1,4 +1,4 @@
-// Turns spoken words (Finnish or English) into arm commands. No browser code here, so Node can test it.
+// Turns spoken English words into arm commands. No browser code here, so Node can test it.
 (function (g) {
   'use strict';
   // ---- arm geometry: the same numbers as in logiikka.h ----
@@ -24,28 +24,28 @@
     return allowed(p) && (Math.abs(p.yaw - a.yaw) >= 1 || Math.abs(p.r - a.r) >= 1 || Math.abs(p.z - a.z) >= 1) ? p : null;
   }
   // ---- words ----
-  const NUM = { one: 1, two: 2, three: 3, yksi: 1, yhteen: 1, yksö: 1, ykkönen: 1, kaksi: 2, kahteen: 2, kakkonen: 2, kolme: 3, kolmeen: 3, kolmonen: 3, viisi: 5, five: 5, ten: 10, kymmenen: 10, twenty: 20, kaksikymmentä: 20, thirty: 30, kolmekymmentä: 30, 'forty': 40, neljäkymmentä: 40, fortyfive: 45, sixty: 60, kuusikymmentä: 60, ninety: 90, yhdeksänkymmentä: 90 };
+  const NUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, fifteen: 15, twenty: 20, thirty: 30, forty: 40, fortyfive: 45, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90 };
   const has = (t, re) => re.test(' ' + t + ' ');
-  const NOT = /\s(älä|älkää|don't|dont|do not|never|not|ei)\s/;
-  const STOP = /\s(stop|stopp|seis|seiso|pysähdy|pysäytä|halt|lopeta|freeze)\s/;
-  const WAKE = /\s(robotti|robotin|robotille|robot|robots|robo)\s/;
+  const NOT = /\s(don't|dont|do not|never|not)\s/;
+  const STOP = /\s(stop|halt|freeze)\s/;
+  const WAKE = /\s(robot|robots|robo)\s/;
   const RULES = [
-    ['save', /\s(save|remember|tallenna|muista)\s/],
-    ['pick', /\s(pick( it)? up|pick( it)?|grab( it)?|poimi|nosta se|ota se|ota kiinni|nappaa)\s/],
-    ['place', /\s(put( it)? down|place( it)?|drop it|laske se|laita se|aseta se|päästä irti ja nosta)\s/],
-    ['wave', /\s(wave|vilkuta|heiluta|moikkaa|say hi|say hello)\s/],
-    ['home', /\s(home|rest|koti|kotiin|kotiasento|lepo|lepoasento|lepoon)\s/],
-    ['spot', /\s(spot|paikka|paikkaan|paikalle)\s/],
-    ['open', /\s(open|release|let go|avaa|auki|päästä|irti)\s/],
-    ['close', /\s(close|grip|squeeze|sulje|kiinni|purista|tartu)\s/],
-    ['left', /\s(left|vasen|vasemmalle|vasempaan)\s/],
-    ['right', /\s(right|oikea|oikealle|oikeaan|oikeelle)\s/],
-    ['up', /\s(up|higher|raise|lift|ylös|ylemmäs|ylöspäin|nosta)\s/],
-    ['down', /\s(down|lower|alas|alemmas|alaspäin|laske)\s/],
-    ['forward', /\s(forward|forwards|farther|further|eteen|eteenpäin|kauemmas)\s/],
-    ['back', /\s(back|backward|backwards|closer|taakse|taaksepäin|lähemmäs|takaisin)\s/],
+    ['save', /\s(save|remember)\s/],
+    ['pick', /\s(pick( it)? up|pick( it)?|grab( it)?)\s/],
+    ['place', /\s(put( it)? down|place( it)?|drop it)\s/],
+    ['wave', /\s(wave|say hi|say hello)\s/],
+    ['home', /\s(home|rest)\s/],
+    ['spot', /\s(spot)\s/],
+    ['open', /\s(open|release|let go)\s/],
+    ['close', /\s(close|grip|squeeze)\s/],
+    ['left', /\s(left)\s/],
+    ['right', /\s(right)\s/],
+    ['up', /\s(up|higher|raise|lift)\s/],
+    ['down', /\s(down|lower)\s/],
+    ['forward', /\s(forward|forwards|farther|further)\s/],
+    ['back', /\s(back|backward|backwards|closer)\s/],
   ];
-  function clean(s) { return String(s).toLowerCase().replace(/’/g, "'").replace(/°/g, ' degrees ').replace(/(\d)[,.](\d)/g, '$1.$2').replace(/[^a-z0-9åäö'. ]+/g, ' ').replace(/\.(?!\d)/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function clean(s) { return String(s).toLowerCase().replace(/’/g, "'").replace(/°/g, ' degrees ').replace(/(\d)[,.](\d)/g, '$1.$2').replace(/[^a-z0-9'. ]+/g, ' ').replace(/\.(?!\d)/g, ' ').replace(/\s+/g, ' ').trim(); }
   function number(t) {
     const m = t.match(/(?:^|\s)(\d+(?:\.\d+)?)(?=\s|$|cm|mm)/); if (m) return +m[1];
     for (const w of t.split(' ')) if (Object.prototype.hasOwnProperty.call(NUM, w)) return NUM[w];
@@ -62,9 +62,9 @@
     const c = { cmd: hit[0] }, n = number(rest);
     if (c.cmd === 'save' || c.cmd === 'spot') { if (![1, 2, 3].includes(n)) return null; c.n = n; return c; }
     if (['left', 'right', 'up', 'down', 'forward', 'back'].includes(c.cmd)) {
-      const small = has(rest, /\s(little|bit|slightly|vähän|hieman|pikkuisen)\s/), big = has(rest, /\s(lot|much|far|paljon|reilusti)\s/), turn = c.cmd === 'left' || c.cmd === 'right';
+      const small = has(rest, /\s(little|bit|slightly)\s/), big = has(rest, /\s(lot|much|far)\s/), turn = c.cmd === 'left' || c.cmd === 'right';
       c.by = turn ? (small ? 10 : big ? 60 : 30) : (small ? 10 : big ? 50 : 25);
-      if (n !== null && n > 0) c.by = turn ? n : has(rest, /\s\d*(\.\d+)?\s?(mm|millimeters?|millimetres?|milliä|millimetriä)\s/) ? n : n * 10;   // plain numbers are centimetres
+      if (n !== null && n > 0) c.by = turn ? n : has(rest, /\s\d*(\.\d+)?\s?(mm|millimeters?|millimetres?)\s/) ? n : n * 10;   // plain numbers are centimetres
     }
     return c;
   }

@@ -150,7 +150,7 @@
       </tbody>
     </table>
   </div>
-  <p><b>To change a tip:</b> switch the robot off, pull one printed pin out of each finger, take the tip off, slide the new one on and push the pin back in. You do this by hand; the robot cannot change tips by itself.</p>
+  <p><b>To change a tip:</b> switch the robot off, open one M4 × 30 screw and its lock nut on each finger, take the tip off, slide the new one on and put the screw and the nut back. You do this by hand; the robot cannot change tips by itself.</p>
   <p>The limit is still about 150 grams with every gripping tip. The hook can carry up to 250 grams, because it does not depend on the grip.</p>
   <div class="note"><b>Tell the robot which tip is on.</b> The tips have different lengths and shapes, so the code needs its own opening and height for each one.</div>
 
@@ -298,8 +298,22 @@
       </tbody>
     </table>
   </div>
-  <p><b>Total about €181–302.</b> If you already have the Desk Buddy parts, you have the wires and cable, so it is <b>about €165–284</b>.</p>
-  <p><b>No screws and no tape to buy.</b> Printed pins and holders keep the parts in place. See section 4.</p>
+  <p><b>Total about €202–323, with the screws below.</b> If you already have the Desk Buddy parts, you have the wires and cable, so it is <b>about €186–305</b>.</p>
+  <h3>Screws and lock nuts, about €21</h3>
+  <div class="wrap">
+    <table>
+      <thead><tr><th>What</th><th>You need</th><th>Buy</th><th>Price</th></tr></thead>
+      <tbody>
+        <tr><td><a href="https://www.k-rauta.fi/tuote/koloruuvi-suki-iso7380-zn-m4x16mm/4032526892476">M4 × 12 mm, round head with a hex hole (ISO 7380)</a><br>The link opens the 16 mm screw. Choose the 12 mm one in the shop</td><td class="num">26</td><td class="num">28 pcs</td><td class="num">€5.60</td></tr>
+        <tr><td><a href="https://www.k-rauta.fi/tuote/koloruuvi-suki-iso7380-zn-m4x16mm/4032526892476">M4 × 16 mm, round head with a hex hole (ISO 7380)</a></td><td class="num">17</td><td class="num">20 pcs</td><td class="num">€4.00</td></tr>
+        <tr><td><a href="https://www.k-rauta.fi/tuote/koloruuvi-suki-iso7380-zn-m4x20mm/4032526892490">M4 × 20 mm, round head with a hex hole (ISO 7380)</a></td><td class="num">1</td><td class="num">1 pc</td><td class="num">€0.20</td></tr>
+        <tr><td><a href="https://www.k-rauta.fi/tuote/kuusioruuvi-prof-din933-tayskierre-m4x30-88-sahkosinkitty-100kpl/6438313619741">M4 × 30 mm, hex head, full thread (DIN 933)</a></td><td class="num">5</td><td class="num">1 pack of 100</td><td class="num">about €5</td></tr>
+        <tr><td><a href="https://www.k-rauta.fi/tuote/lukkomutteri-nyloc-prof-din985-m4-i8i-sahkosinkitty-200kpl/6438313620501">M4 lock nuts with a plastic ring (DIN 985)</a></td><td class="num">29</td><td class="num">1 pack of 200</td><td class="num">€3.95</td></tr>
+        <tr><td>M3 × 8 mm, hex hole, for the metal horns. SP-Elektroniikka code <b>933-M3008-HEX</b>, or any hardware store</td><td class="num">12</td><td class="num">2 packs of 10</td><td class="num">€2.00 + postage</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>The M4 links go to K-Rauta in Finland, and the prices were checked on 20 December 2026. The packs of 100 and 200 are enough for the Voice Arm too. Buy <b>lock nuts</b>, not normal nuts: normal nuts come loose when the robot moves. You also need a <b>2.5 mm hex key</b> and a <b>7 mm spanner</b> or pliers. You need no tape.</p>
   <p><b>You can start cheaper:</b> leave out the laser scanner, the gyro and the voice unit at first. You can still drive the robot from your phone and add them later.</p>
   <p class="mut">* Price seen on AliExpress in December 2026. All other prices are estimates. Check the import charge in the cart before you pay.</p>
   <div class="note"><b>Be careful with 18650 cells.</b> Buy real brand-name cells from a local shop, use a proper charger, and never let the red and black wires touch. Do not charge them unattended.</div>
@@ -321,7 +335,7 @@
         <tr><td>7_gripper_body.stl</td><td>Body of the gripper</td><td class="num">84 × 40 × 27</td><td>white</td></tr>
         <tr><td>8_finger_servo.stl</td><td>Gear finger turned by the servo</td><td class="num">26 × 43 × 8</td><td>orange</td></tr>
         <tr><td>9_finger_free.stl</td><td>Gear finger turned by the other one</td><td class="num">26 × 43 × 8</td><td>orange</td></tr>
-        <tr><td>10_camera_mast.stl</td><td>Hollow camera stand</td><td class="num">202 × 71 × 42</td><td>orange</td></tr>
+        <tr><td>10_camera_mast.stl</td><td>Hollow camera stand</td><td class="num">202 × 71 × 41</td><td>orange</td></tr>
         <tr><td>11_camera_box.stl</td><td>Camera box</td><td class="num">73 × 52 × 40</td><td>orange</td></tr>
         <tr><td>12_camera_back.stl</td><td>Back cover of the camera box</td><td class="num">73 × 52 × 31</td><td>white</td></tr>
         <tr><td>13_sensor_holder.stl</td><td>Holder for the distance sensor</td><td class="num">34 × 104 × 40</td><td>orange</td></tr>
@@ -347,41 +361,38 @@
         <tr><td>34_motor_lock.stl</td><td>Plate that locks a motor in place. <b>Print 4</b></td><td class="num">23 × 48 × 13</td><td>white</td></tr>
         <tr><td>35_laser_ring.stl</td><td>Ring that holds the laser scanner on its shelf</td><td class="num">44 × 71 × 15</td><td>orange</td></tr>
         <tr><td>36_voice_holder.stl</td><td>Pocket for the voice unit</td><td class="num">28 × 25 × 29</td><td>orange</td></tr>
-        <tr><td>37_pin_tool.stl</td><td>Small fork for pulling pins out</td><td class="num">80 × 12 × 4</td><td>orange</td></tr>
-        <tr><td>40_all_pins.stl</td><td><b>All the pins on one plate</b>, 78 in total with spares</td><td class="num">163 × 83 × 3</td><td>yellow</td></tr>
       </tbody>
     </table>
   </div>
-  <p><b>Settings:</b> 0.2 mm layer height, 20% infill. Use <b>PETG and 5 walls for parts 3–9, 21, 23, 24 and 26</b>, because they carry the load. Print the pins (40) from <b>PETG with 100% infill</b>, lying flat as they are in the file. Print the soft fingers from <b>TPU</b>, slowly, with 2 walls and 10% infill. Print the wide and round jaws from TPU too, but with 4 walls so they stay stiffer. Print the tweezers, the scoop and the hook from PETG with 4 walls. PLA and 3 walls are enough for the rest. The files are already oriented for printing. Print one of each, except where the table says 2. There is no file number 25. The body needs a print bed at least 21 cm long. Pick any colours you like.</p>
-  <div class="note"><b>Print the pins (40), the shoulder (4) and the upper arm (5) first.</b> Test the pins in the shoulder holes, a big servo in the shoulder and a metal horn in the upper arm. These parts have not been test-printed, and parts from different sellers vary a little. If something does not fit, measure it and have the files corrected before you print the large body.</div>
+  <p><b>Settings:</b> 0.2 mm layer height, 20% infill. Use <b>PETG and 5 walls for parts 3–9, 21, 23, 24 and 26</b>, because they carry the load. Print the soft fingers from <b>TPU</b>, slowly, with 2 walls and 10% infill. Print the wide and round jaws from TPU too, but with 4 walls so they stay stiffer. Print the tweezers, the scoop and the hook from PETG with 4 walls. PLA and 3 walls are enough for the rest. The files are already oriented for printing. Print one of each, except where the table says 2. There is no file number 25. The body needs a print bed at least 21 cm long. Pick any colours you like.</p>
+  <div class="note"><b>Print the shoulder (4) and the upper arm (5) first.</b> Test a big servo and its M4 × 12 screws in the shoulder, and a metal horn in the upper arm. These parts have not been test-printed, and parts from different sellers vary a little. If something does not fit, measure it and have the files corrected before you print the large body.</div>
 
-  <h3>Printed pins instead of screws</h3>
+  <h3>Where the screws go</h3>
   <figure>
-    <img src="kuvat/tappi.jpg" width="1200" height="800" loading="lazy" alt="Eight sizes of yellow printed pins and an orange fork tool">
-    <figcaption>The eight pin sizes and the fork tool. A printed 3 mm screw would break easily, so the robot uses thicker 4 mm pins.</figcaption>
+    <img src="kuvat/ruuvit.jpg" width="1200" height="800" loading="lazy" alt="Seven metal screws in a row, three of them with a lock nut">
+    <figcaption>The screws in a row, three of them with a lock nut. The screws without a nut go straight into the plastic or into a metal horn. The small one is the M3 screw.</figcaption>
   </figure>
-  <p>Push a pin into its hole with your thumb. The split tip squeezes together, goes through and opens again, so the pin stays in.</p>
+  <div style="height:12px"></div>
   <div class="wrap">
     <table>
-      <thead><tr><th>Pin length under the head</th><th>Pieces</th><th>Where it goes</th></tr></thead>
+      <thead><tr><th>Screw</th><th>Pieces</th><th>Where it goes</th><th>Lock nut</th></tr></thead>
       <tbody>
-        <tr><td><b>5 mm</b>, thin, no split</td><td class="num">12</td><td>The metal servo horns, 4 in each</td></tr>
-        <tr><td><b>8.5 mm</b></td><td class="num">4</td><td>The servo under the round base</td></tr>
-        <tr><td><b>9.5 mm</b></td><td class="num">18</td><td>Shoulder servos (4), gripper cover (2), camera stand foot (4), camera servo cover (2), voice unit holder (2), board cover (2), camera box back (2)</td></tr>
-        <tr><td><b>11.5 mm</b></td><td class="num">11</td><td>Shoulder covers (4), rods (5), laser ring on the left (2)</td></tr>
-        <tr><td><b>13 mm</b></td><td class="num">5</td><td>Shoulder foot (4), level rod at the shoulder (1)</td></tr>
-        <tr><td><b>16 mm</b></td><td class="num">5</td><td>Lid corners (4), camera hinge (1)</td></tr>
-        <tr><td><b>21.5 mm</b></td><td class="num">4</td><td>Finger tips (2), free gear finger (1), laser ring on the right (1)</td></tr>
-        <tr><td><b>25 mm</b></td><td class="num">2</td><td>Elbow and wrist</td></tr>
+        <tr><td><b>M4 × 30</b></td><td>5</td><td>Elbow, wrist, free gear finger and the two finger tips</td><td>Yes, 5</td></tr>
+        <tr><td><b>M4 × 20</b></td><td>1</td><td>Laser ring, the side with the wire</td><td>No</td></tr>
+        <tr><td><b>M4 × 16</b></td><td>10</td><td>Thin rods (6), turntable to shoulder (4)</td><td>Yes, 10</td></tr>
+        <tr><td><b>M4 × 16</b></td><td>7</td><td>Lid corners (4), laser ring on the other side (2), camera hinge (1)</td><td>No</td></tr>
+        <tr><td><b>M4 × 12</b></td><td>14</td><td>Turn servo to lid (4), camera stand foot (4), gripper cover (2), voice unit holder (2), board cover (2)</td><td>Yes, 14</td></tr>
+        <tr><td><b>M4 × 12</b></td><td>12</td><td>Shoulder and elbow servos with their covers (8), camera servo cover (2), back of the camera box (2)</td><td>No</td></tr>
+        <tr><td><b>M3 × 8</b></td><td>12</td><td>Metal servo horns, 4 in each</td><td>No</td></tr>
       </tbody>
     </table>
   </div>
-  <p><b>To take a pin out:</b> slide the fork under its head and lift. If you can reach the tip, squeeze it with your fingers and push the pin back out. A pin can wear out after many uses, so print a new set when they feel loose.</p>
   <ul>
-    <li><b>Pin too tight?</b> Print the pins again at 97% size.</li>
-    <li><b>Pin too loose?</b> Print them again at 103% size. Do not use glue, or you cannot open the robot again.</li>
+    <li><b>No nut:</b> the screw cuts its own thread in the plastic. Turn it in slowly and straight, and stop when it is tight. If you turn too hard, the thread breaks.</li>
+    <li><b>Joints that turn:</b> tighten the lock nut and then open it a quarter turn, so that the joint moves freely but does not wobble. Do not tighten the camera hinge screw against the stand either.</li>
+    <li><b>Old print files:</b> parts 1, 2, 4, 10, 11, 16, 33 and 35 changed when the screws replaced the printed pins. If you have older files, do not use those parts.</li>
   </ul>
-  <div class="note"><b>Five tiny metal screws stay.</b> Each servo comes with its own small centre screw in the bag, and it holds the horn on the servo. A printed one would break. You do not need to buy them.</div>
+  <div class="note"><b>The servo bags have small screws too.</b> Each servo comes with its own centre screw, and it holds the horn on the servo. You do not need to buy them.</div>
 
   <h2>5. What goes inside</h2>
   <figure>
@@ -408,7 +419,7 @@
     <li><b>Camera and laser:</b> the wires go down inside the stand and into the body.</li>
     <li><b>Boards:</b> the servo board sits under its own cover. Everything else is inside the body.</li>
   </ul>
-  <p>The arm covers and the stand cover press into place. Pins hold the other covers. If a press-on cover feels loose, print it again at 101% size.</p>
+  <p>The arm covers and the stand cover press into place. Screws hold the other covers. If a press-on cover feels loose, print it again at 101% size.</p>
   <div class="note"><b>Test every servo before you close the covers.</b> Turn each joint slowly by hand first and check that no wire gets tight or pinched.</div>
 
   <h2>7. The camera</h2>
@@ -532,11 +543,11 @@
     <li>Put the battery box, L298N, ESP32, gyro board and small UBEC in their places in the body. The battery box goes at the back, with the big BEC on top of it.</li>
     <li>Wire the motors and battery. Test that the car drives, then set the white inner frame on top of everything.</li>
     <li>Set every servo to its middle position with code before you attach its arm.</li>
-    <li>Pin an MG996R to the lid, then add the turntable and shoulder. Fasten each metal horn with four thin pins and the small centre screw from the servo bag. The other two MG996R servos go on the two sides of the shoulder.</li>
-    <li>Add the upper arm, the crank, the forearm, the gripper and last the thin rods. Every joint turns around one pin. <b>Pull the wires through each part before you pin it on.</b> Test each servo before the next.</li>
-    <li>Hook the camera stand into the slot in the lid and push in its four pins. Add the camera servo, the camera and the voice unit. Put the shelf on top, pull the laser wires down inside the stand, set the laser on the shelf and lock it with the laser ring.</li>
-    <li>Press the lid on and push in the four corner pins. The two front pins also hold the distance sensor.</li>
-    <li>Slide the soft fingers on and lock each one with one pin. Test every joint without a load, then press the covers on.</li>
+    <li>Fasten an MG996R to the lid with four M4 × 12 screws and lock nuts. Put four M4 × 16 screws up through the turntable from below. Fasten a metal horn under the turntable with four M3 screws from above, push it onto the servo and lock it with the small centre screw from the servo bag. Put the shoulder onto the four screws and add lock nuts. The other two MG996R servos go on the two sides of the shoulder with M4 × 12 screws and no nuts. Four of those screws also hold the covers, so leave those four out until the end.</li>
+    <li>Add the upper arm, the crank, the forearm, the gripper and last the thin rods. Every joint turns around one screw. At the top of the triangle, the screw that also goes through the first level rod must have its <b>head on the inside</b> and its nut on the outside. <b>Pull the wires through each part before you fasten it.</b> Test each servo before the next.</li>
+    <li>Hook the camera stand into the slot in the lid. Push four M4 × 12 screws up from under the lid and put the lock nuts on top of the foot. Add the camera servo, the camera and the voice unit. Put the shelf on top, pull the laser wires down inside the stand, set the laser on the shelf and lock it with the laser ring and its three screws.</li>
+    <li>Press the lid on and fasten the corners with four M4 × 16 screws. The two front screws also hold the distance sensor.</li>
+    <li>Slide the soft fingers on and lock each one with an M4 × 30 screw and a lock nut. Test every joint without a load, then press the covers on.</li>
     <li>Get driving from the phone to work first, then talking, then the map. Driving by itself comes last.</li>
   </ol>
   <p class="mut">The code for this robot has not been written yet. It is the next step once the parts are chosen.</p>

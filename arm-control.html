@@ -75,7 +75,7 @@
 <main>
   <p><a href="voice-arm.html">← Back to the Voice Arm guide</a></p>
   <h1>Voice Arm control</h1>
-  <p class="mut">Talk to the arm in Finnish or English, or use the buttons.</p>
+  <p class="mut">Talk to the arm in English, or use the buttons.</p>
   <div id="stopbar"><button id="stop">STOP (Esc)</button></div>
 
   <div class="card">
@@ -89,11 +89,10 @@
   <div class="cols">
     <div class="card">
       <h2>2. Talk</h2>
-      <div class="row"><button id="mic" class="main">Start listening</button>
-        <select id="lang" aria-label="Language"><option value="fi-FI">Suomi</option><option value="en-US">English</option></select></div>
-      <label><input type="checkbox" id="wake" checked> Say “robot” or “robotti” first</label>
+      <div class="row"><button id="mic" class="main">Start listening</button></div>
+      <label><input type="checkbox" id="wake" checked> Say “robot” first</label>
       <p id="heard" aria-live="polite"></p>
-      <p id="msg" role="status" class="mut">For example: “Robotti, avaa” or “Robot, open”.</p>
+      <p id="msg" role="status" class="mut">For example: “Robot, open”.</p>
       <p class="mut">Chrome usually sends the sound to Google to turn it into text. This page saves no sound.</p>
     </div>
     <div class="card">
@@ -206,7 +205,7 @@ const SR = window.SpeechRecognition || window.webkitSpeechRecognition; let rec =
 function listen() {
   if (!SR) return say('This browser cannot listen. Use Chrome.');
   if (listening) { listening = false; rec.onend = null; rec.abort(); micText(); return say('Not listening.'); }
-  rec = new SR(); rec.lang = $('lang').value; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 3; let stopped = -1;
+  rec = new SR(); rec.lang = 'en-US'; rec.continuous = true; rec.interimResults = true; rec.maxAlternatives = 3; let stopped = -1;
   rec.onresult = e => {
     fails = 0;
     for (let i = e.resultIndex; i < e.results.length; i++) {
@@ -219,7 +218,7 @@ function listen() {
   };
   rec.onerror = e => {
     if (e.error === 'no-speech' || e.error === 'aborted') return;
-    const T = { 'not-allowed': 'Allow the microphone for this page in Chrome.', 'service-not-allowed': 'Speech is blocked in this browser.', 'audio-capture': 'No microphone found.', 'language-not-supported': 'This browser does not understand this language. Try English.', network: 'Speech needs the internet.' };
+    const T = { 'not-allowed': 'Allow the microphone for this page in Chrome.', 'service-not-allowed': 'Speech is blocked in this browser.', 'audio-capture': 'No microphone found.', 'language-not-supported': 'This browser cannot understand English speech.', network: 'Speech needs the internet.' };
     say(T[e.error] || 'Speech error: ' + e.error); if (e.error !== 'network' || ++fails > 3) listening = false;
   };
   rec.onend = () => { stopped = -1; if (listening) setTimeout(() => { if (listening) try { rec.start(); } catch (x) {} }, 250); else micText(); };
@@ -253,7 +252,6 @@ $('connect').onclick = usb; $('demo').onclick = pretend; $('stop').onclick = sto
 $('on').onclick = () => simple('ON', 'Servos on. The arm is ready.');
 $('off').onclick = async () => { if (busy) await stop(); simple('OFF', 'Servos off.'); };
 $('speed').onchange = () => { if (link) link.send('V ' + $('speed').value); };
-$('lang').onchange = () => { if (listening) { listen(); listen(); } };
 addEventListener('keydown', e => { if (e.key === 'Escape' && link) stop(); });
 draw();
 </script>

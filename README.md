@@ -14,4 +14,4 @@ A small robot with eyes that sits on a desk: open `desk-buddy.html`. The program
 
 ## Voice Arm
 
-The same arm on a round desk base, controlled by voice in Finnish or English: open `voice-arm.html`. The control page is `arm-control.html`. The program and the print files are in `arm/`. Not built or tested on real hardware yet.
+The same arm on a round desk base, controlled by voice in English: open `voice-arm.html`. The control page is `arm-control.html`. The program and the print files are in `arm/`. Not built or tested on real hardware yet.
