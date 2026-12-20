@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drive Robot: build this one first</title>
+<style>
+  :root{--bg:#f4f5f7;--card:#fff;--ink:#17191d;--mut:#5b626d;--line:#dfe2e7;--acc:#c2500c;--warn:#fff4e5}
+  @media (prefers-color-scheme:dark){:root{--bg:#121316;--card:#1b1d22;--ink:#eceef1;--mut:#a2a9b4;--line:#2f333b;--acc:#ff9752;--warn:#2e2417}}
+  :root[data-theme="light"]{--bg:#f4f5f7;--card:#fff;--ink:#17191d;--mut:#5b626d;--line:#dfe2e7;--acc:#c2500c;--warn:#fff4e5}
+  :root[data-theme="dark"]{--bg:#121316;--card:#1b1d22;--ink:#eceef1;--mut:#a2a9b4;--line:#2f333b;--acc:#ff9752;--warn:#2e2417}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+  main{max-width:920px;margin:0 auto;padding:28px 16px 60px}
+  h1{font-size:1.9rem;line-height:1.2;margin:0 0 4px;text-wrap:balance}
+  h2{font-size:1.25rem;margin:40px 0 12px}
+  h3{font-size:1.05rem;margin:28px 0 10px}
+  p{margin:8px 0}
+  a{color:var(--acc)}
+  .mut{color:var(--mut)}
+  figure{margin:18px 0 0}
+  figure img{width:100%;height:auto;border-radius:12px;display:block}
+  figcaption{font-size:.88rem;color:var(--mut);margin-top:6px}
+  .wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px}
+  table{border-collapse:collapse;width:100%}
+  th,td{text-align:left;vertical-align:top;padding:11px 12px;border-bottom:1px solid var(--line)}
+  th{font-size:.85rem;color:var(--mut);font-weight:600}
+  tr:last-child td{border-bottom:0}
+  td.pic{width:190px}
+  td.pic img{width:170px;height:auto;border-radius:8px;display:block}
+  td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+  .note{background:var(--warn);border-radius:12px;padding:14px 16px;margin-top:16px}
+  ol{padding-left:22px}
+  li{margin:6px 0}
+  .dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;border:1px solid var(--line)}
+  @media (max-width:620px){
+    .parts thead{display:none}
+    .parts tr{display:block;border-bottom:1px solid var(--line);padding:8px 0}
+    .parts tr:last-child{border-bottom:0}
+    .parts td{display:block;border:0;padding:4px 12px;width:auto}
+    .parts td.pic img{width:100%}
+  }
+  .switch{display:flex;gap:8px;margin:0 0 24px;padding:6px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+  .switch a{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:48px;padding:8px 14px;border-radius:9px;text-align:center;text-decoration:none;color:var(--ink);font-weight:600;line-height:1.25}
+  .switch a span{font-size:.82rem;font-weight:400;color:var(--mut)}
+  .switch a:hover{background:var(--bg)}
+  .switch a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+  .switch a[aria-current]{background:#a8430a;color:#fff}
+  .switch a[aria-current] span{color:#fff}
+  main>.switch:last-child{margin:48px 0 0}
+  @media (max-width:620px){.wrap table{font-size:.9rem} .wrap th,.wrap td{padding:9px 8px}}
+</style>
+</head>
+<body>
+<main>
+  <nav class="switch" aria-label="Choose a robot"><a href="index.html">Robot Arm Car<span>The big robot with an arm</span></a><a href="drive-robot.html" aria-current="page">Drive Robot<span>The small one to build first</span></a></nav>
+  <h1>Drive Robot</h1>
+  <p class="mut">A small, low robot with two driven wheels. You steer it with your phone. It measures how far each wheel turns, so it can drive straight and follow a square. No soldering and no tape.</p>
+  <figure><img src="kuvat/drive_valmis.jpg" width="1200" height="900" alt="Flat orange robot with two black wheels, circuit boards in front and a dark power bank behind, next to a yellow pencil"><figcaption>The robot next to a 175 mm pencil. This picture is rendered from the 3D model; it is not a photo.</figcaption></figure>
+  <div class="note"><b>This robot has not been built yet.</b> The printed parts were checked in a 3D model and a slicer, the drive logic passed 24 simulated tests, and the program compiles for a real ESP32. Real motors, wires and floors have not been tested.</div>
+
+  <h2>1. Size</h2>
+  <div class="wrap"><table><thead><tr><th>What</th><th>Size</th></tr></thead><tbody><tr><td>Length</td><td>21.5 cm</td></tr><tr><td>Width</td><td>15 cm</td></tr><tr><td>Height</td><td>about 5 cm</td></tr><tr><td>Weight, estimated</td><td>about 0.5 kg</td></tr><tr><td>Top speed, estimated</td><td>about 0.25 m/s</td></tr></tbody></table></div>
+
+  <h2>2. Parts to buy</h2>
+  <p>The whole robot costs about <b>€83–90</b>. Prices were checked on 19–20 December 2026. You also need a power bank with two outputs.</p>
+  <h3>From AliExpress</h3>
+  <div class="wrap"><table><thead><tr><th>Part</th><th>Choose</th><th>Price</th></tr></thead><tbody><tr><td><a href="https://www.aliexpress.com/item/1005007571722097.html">Two N20 motors with encoders</a></td><td>150 RPM, 6 V, 2 pcs</td><td class=num>€17.58</td></tr><tr><td><a href="https://www.aliexpress.com/item/1005006224428654.html">Two 43 mm wheels</a></td><td>2 pcs</td><td class=num>€5.26</td></tr><tr><td><a href="https://www.aliexpress.com/item/1005008859059596.html">TB6612 motor driver</a></td><td>The pins look already soldered in the photos. Check with the seller</td><td class=num>€3.29</td></tr><tr><td><a href="https://www.aliexpress.com/item/1005008806055319.html">ESP32 with screw-terminal board</a></td><td>1SET TYPE CP2102-38</td><td class=num>€10.54</td></tr><tr><td>EU customs duty and handling fee</td><td>About €5 for each different product, plus VAT. The checkout shows the real sum</td><td class=num>€22–25</td></tr></tbody></table></div>
+  <h3>From <a href="https://www.spelektroniikka.fi/">SP-Elektroniikka</a> in Finland</h3>
+  <div class="wrap"><table><thead><tr><th>Part</th><th>Product code</th><th>Price</th></tr></thead><tbody><tr><td>10 screws and nuts, M3 × 20 mm</td><td>9824-M3x20-SET</td><td class=num>€2.00</td></tr><tr><td>Jumper wires, male to female, 40 pcs</td><td>114885</td><td class=num>€6.00</td></tr><tr><td>Lever connectors for 2 wires, 5 pcs</td><td>SPK21100</td><td class=num>€5.00</td></tr><tr><td>Lever connectors for 5 wires, 2 pcs</td><td>SPK21102</td><td class=num>€2.80</td></tr><tr><td>Cable ties, 200 mm, 50 pcs</td><td>202688</td><td class=num>€3.50</td></tr><tr><td>Postage, estimated</td><td>The checkout shows the real sum</td><td class=num>€5–9</td></tr></tbody></table></div>
+  <h3>From home</h3>
+  <ul>
+    <li>A power bank with <b>two outputs that work at the same time</b></li>
+    <li>Cable 1: a USB cable that carries data and fits the USB-C socket of the ESP32</li>
+    <li>Cable 2: an old USB-A cable that you may cut</li>
+    <li>A 2.5 mm hex key and a small screwdriver</li>
+  </ul>
+
+  <h2>3. Parts to 3D print</h2>
+  <figure><img src="kuvat/drive_tulosteet.jpg" width="1200" height="900" loading="lazy" alt="Orange base plate, two small white motor clamps and a white glide foot lying on the print bed"><figcaption>All printed parts, the same way up as on the print bed.</figcaption></figure>
+  <div style="height:12px"></div>
+  <div class="wrap"><table><thead><tr><th>File</th><th>Pieces</th><th>Time and plastic</th></tr></thead><tbody><tr><td><a href="drive/pohjalevy.stl">Base plate</a></td><td>1 pc</td><td>2 h 35 min, 85 g</td></tr><tr><td><a href="drive/moottorin_puristin.stl">Motor clamp</a></td><td>2 pcs</td><td>40 min and 11 g together with the foot</td></tr><tr><td><a href="drive/liukutassu.stl">Glide foot</a></td><td>1 pc</td><td>Printed with the clamps</td></tr></tbody></table></div>
+  <p>Use PLA and 0.2 mm layers. No supports are needed. The times are for a Bambu Lab A1.</p>
+  <div class="note"><b>Print one motor clamp first</b> and try the real motor in it. Print the big plate only when the clamp fits.</div>
+
+  <h2>4. Build it</h2>
+  <figure><img src="kuvat/drive_alta.jpg" width="1200" height="900" loading="lazy" alt="The robot upside down: two white clamps hold the motors, and a white glide foot is at the back"><figcaption>The robot upside down. The clamps hold the motors, and the glide foot slides on the floor.</figcaption></figure>
+  <ol>
+    <li>Turn the plate upside down. Put each motor in its clamp with the shaft pointing out.</li>
+    <li>Fasten each clamp with two screws. The screw head goes on top of the plate, the nut underneath.</li>
+    <li>Fasten the glide foot at the back with two screws.</li>
+    <li>Push the wheels onto the shafts.</li>
+    <li>Tie the ESP32 and the TB6612 above the motors with cable ties. Tie the power bank behind them. Join two ties to get around the power bank, and keep its sockets free.</li>
+    <li>Bring the motor wires up through the hole in the middle of the plate.</li>
+  </ol>
+
+  <h2>5. Wiring</h2>
+  <p>Keep all power unplugged while you connect wires.</p>
+  <figure><img src="kuvat/drive_paalta.jpg" width="1200" height="900" loading="lazy" alt="The robot from above: circuit boards at the front, power bank in the middle and three lever connectors at the back"><figcaption>Where the parts go. Connectors from left to right: GND, 3V3 and 5 V (the small one). Not all wires are shown, so use the tables below.</figcaption></figure>
+  <div style="height:12px"></div>
+  <div class="wrap"><table><thead><tr><th>TB6612 pin</th><th>Connect to</th></tr></thead><tbody><tr><td>PWMA</td><td>ESP32 pin 25</td></tr><tr><td>AIN1</td><td>ESP32 pin 26</td></tr><tr><td>AIN2</td><td>ESP32 pin 27</td></tr><tr><td>STBY</td><td>ESP32 pin 33</td></tr><tr><td>PWMB</td><td>ESP32 pin 23</td></tr><tr><td>BIN1</td><td>ESP32 pin 18</td></tr><tr><td>BIN2</td><td>ESP32 pin 19</td></tr><tr><td>AO1 and AO2</td><td>The two motor wires of the left motor</td></tr><tr><td>BO1 and BO2</td><td>The two motor wires of the right motor</td></tr><tr><td>VCC</td><td>3V3 connector</td></tr><tr><td>GND</td><td>GND connector</td></tr><tr><td>VM</td><td>Red wire (5 V) of cable 2</td></tr></tbody></table></div>
+  <div style="height:12px"></div>
+  <div class="wrap"><table><thead><tr><th>Encoder wire</th><th>Connect to</th></tr></thead><tbody><tr><td>Left A / B</td><td>ESP32 pins 16 / 17</td></tr><tr><td>Right A / B</td><td>ESP32 pins 21 / 22</td></tr><tr><td>VCC of both</td><td>3V3 connector, <b>not 5 V</b></td></tr><tr><td>GND of both</td><td>GND connector</td></tr></tbody></table></div>
+  <ul>
+    <li><b>3V3 connector:</b> one 5-wire lever connector for ESP32 3V3, TB6612 VCC and both encoder VCC wires.</li>
+    <li><b>GND connector:</b> one 5-wire lever connector for ESP32 GND, TB6612 GND, both encoder GND wires and the black wire of cable 2.</li>
+    <li><b>5 V connector:</b> one 2-wire lever connector for the red wire of cable 2 and TB6612 VM. <b>Never join it to the 3V3 connector.</b></li>
+    <li>The ESP32 gets its power only through cable 1.</li>
+  </ul>
+  <div class="note"><b>Do not trust wire colours.</b> Sellers use different ones. Read the letters on the encoder board. Cut cable 2 only when it is unplugged, and never let its red and black wires touch.</div>
+
+  <h2>6. The program</h2>
+  <p><a href="drive/drive-robot.zip">Download the program and the print files (zip)</a>. The comments in the code and the buttons on the phone page are in Finnish.</p>
+  <ol>
+    <li>Open <b>ajorobotti/ajorobotti.ino</b> in Arduino IDE.</li>
+    <li>Install the board package <b>esp32 by Espressif Systems 3.3.12</b> (about 1.8 GB) and the libraries <b>ESP32Encoder 6.0.0</b>, <b>ESP Async WebServer 3.12.1</b> and <b>Async TCP 3.6.1</b>.</li>
+    <li>Change the Wi-Fi password in the code. It needs at least 8 characters.</li>
+    <li>Choose the board <b>ESP32 Dev Module</b> and upload.</li>
+  </ol>
+
+  <h2>7. First start, wheels in the air</h2>
+  <ol>
+    <li>Plug in cable 1 first, then cable 2. There is no switch: unplug the cables to turn the robot off.</li>
+    <li>Join the Wi-Fi network <b>Robotti</b> with your phone and open <b>http://192.168.4.1</b>.</li>
+    <li>Press <b>Testaa moottorit</b> (test motors). The left wheel turns first, then the right. Both must turn forward, and both counters must grow.</li>
+    <li>If a wheel or counter goes the wrong way, change its <b>KAANNA_</b> setting at the top of the program.</li>
+  </ol>
+
+  <h2>8. Calibrate</h2>
+  <p>Do not skip this. In simulation, a size error of only 1–2% moved the end of the square by up to 32 cm.</p>
+  <ol>
+    <li>Press <b>2 m suoraan</b> (2 m straight) and measure the real distance. New <b>pyoranHalkaisija</b> = old value × measured metres ÷ 2.</li>
+    <li>Press <b>Neliö</b> (square). If the robot turns too little, make <b>raideVali</b> larger. If it turns too much, make it smaller. Change 1 mm at a time.</li>
+  </ol>
+
+  <h2>9. Final test</h2>
+  <p>The robot must pass every test before you buy parts for mapping:</p>
+  <ul>
+    <li>2 m straight, five times, less than 10 cm to the side each time</li>
+    <li>A 1 × 1 m square that ends less than 15 cm from the start</li>
+    <li>20 minutes of driving without a restart</li>
+    <li>Phone Wi-Fi off: the robot stops in less than one second</li>
+    <li>Motors and wires stay cool enough to touch</li>
+  </ul>
+  <div class="note"><b>If something smells, smokes or gets hot, unplug the power at once.</b></div>
+
+  <nav class="switch" aria-label="Choose a robot, bottom"><a href="index.html">Robot Arm Car<span>The big robot with an arm</span></a><a href="drive-robot.html" aria-current="page">Drive Robot<span>The small one to build first</span></a></nav>
+</main>
+</body>
+</html>
